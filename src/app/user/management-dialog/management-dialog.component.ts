@@ -88,6 +88,10 @@ export class ManagementDialogComponent implements OnInit {
   }
 
   public deleteUser(): void {
+    if (!confirm('HOLY CRAP BATMAN! You sure you wanna removemog this user?')) {
+      return;
+    }
+
     this.deleteLoading = true;
 
     this.userService.delete(this.user.id).subscribe(() => {
