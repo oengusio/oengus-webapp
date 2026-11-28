@@ -26,7 +26,6 @@ export class MarathonComponent implements OnInit {
   userService = inject(UserService);
   marathonService = inject(MarathonService);
 
-
   public faTimes = faTimes;
 
   public collapsed = false;

@@ -16,7 +16,8 @@ export class CanActivateMarathonSettingsGuard  {
 
 
   canActivate(route: ActivatedRouteSnapshot): MaybeAsync<GuardResult> {
-    if (!this.userService.user && !this.marathonService.marathon) {
+    // This gets called before the marathon resolver, so we never have a marathon
+    if (!this.userService.user || !this.marathonService.marathon) {
       const checkObservable = forkJoin([
         this.userService.getMe(),
         this.marathonService.find(route.parent?.paramMap.get('id') ?? ''),

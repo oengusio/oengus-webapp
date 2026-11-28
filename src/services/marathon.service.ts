@@ -29,6 +29,12 @@ export class MarathonService extends BaseService {
 
   private _marathon: Marathon = new Marathon();
 
+  constructor() {
+    const toastr = inject(NotificationService);
+
+    super(toastr, 'marathons');
+  }
+
   get marathon(): Marathon {
     return this._marathon;
   }
@@ -43,12 +49,6 @@ export class MarathonService extends BaseService {
     }
 
     return parseMastodonUrl(this.marathon.mastodon);
-  }
-
-  constructor() {
-    const toastr = inject(NotificationService);
-
-    super(toastr, 'marathons');
   }
 
   create(marathon: Marathon): Subscription {
@@ -153,7 +153,10 @@ export class MarathonService extends BaseService {
   }
 
   fetchDiscordInfo(marathon: MarathonSettings | Marathon): Observable<{ id: string, name: string }> {
-    return this.http.get<{ id: string, name: string }>(this.url(`${marathon.id}/discord/lookup-invite?invite_code=${marathon.discord}`));
+    return this.http.get<{
+      id: string,
+      name: string
+    }>(this.url(`${marathon.id}/discord/lookup-invite?invite_code=${marathon.discord}`));
   }
 
   isAdmin(user: User | SelfUser): boolean {
