@@ -10,4 +10,15 @@
       </a>
     }
   </div>
+
+
+  @if (marathon.submissionsStartDate && marathon.submissionsEndDate) {
+    <div class="content has-text-centered">
+      <p>{{ 'homepage.marathon.open' | translate }}</p>
+      <p>
+        {{'marathon.home.from' | translate }} <app-element-temporal-datetime [dateTime]="marathon.submissionsStartDate" format="shortDateTime" /> -
+        {{'marathon.home.to' | translate }} <app-element-temporal-datetime [dateTime]="marathon.submissionsEndDate" format="shortDateTime" />
+      </p>
+    </div>
+  }
 }

@@ -218,6 +218,9 @@
       }
     }
   },
+  "cli": {
+    "schematicCollections": ["angular-eslint"]
+  },
   "schematics": {
     "@schematics/angular:component": {
       "style": "scss",

@@ -6,26 +6,31 @@ import { LocalizeRouterModule } from '@oengusio/ngx-translate-router';
 import { Marathon } from '../../../../model/marathon';
 import { UserService } from '../../../../services/user.service';
 import { MarathonService } from '../../../../services/marathon.service';
-import { ElementLoginLinkSelectorComponent } from '../../../elements/element-login-link-selector/element-login-link-selector.component';
+import {
+  ElementLoginLinkSelectorComponent
+} from '../../../elements/element-login-link-selector/element-login-link-selector.component';
+import {
+  ElementTemporalDatetimeComponent
+} from "../../../elements/temporal/element-temporal-datetime/element-temporal-datetime.component";
 
 @Component({
-    selector: 'app-home-submit-button',
-    templateUrl: './home-submit-button.component.html',
-    styleUrls: ['./home-submit-button.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [
-        CommonModule,
-        RouterModule,
-        TranslateModule,
-        LocalizeRouterModule,
-        ElementLoginLinkSelectorComponent,
-    ]
+  selector: 'app-home-submit-button',
+  templateUrl: './home-submit-button.component.html',
+  styleUrls: ['./home-submit-button.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    CommonModule,
+    RouterModule,
+    TranslateModule,
+    LocalizeRouterModule,
+    ElementLoginLinkSelectorComponent,
+    ElementTemporalDatetimeComponent,
+  ]
 })
 export class HomeSubmitButtonComponent {
   private userService = inject(UserService);
   private marathonService = inject(MarathonService);
 
-  // @ts-expect-error meh.
   @Input() marathon: Marathon;
 
   get loggedIn(): boolean {
