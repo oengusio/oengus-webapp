@@ -31,7 +31,7 @@ export class HomeSubmitButtonComponent {
   private userService = inject(UserService);
   private marathonService = inject(MarathonService);
 
-  @Input() marathon: Marathon;
+  @Input() marathon: Marathon = new Marathon();
 
   get loggedIn(): boolean {
     return !!this.userService.user;
