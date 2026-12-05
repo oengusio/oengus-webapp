@@ -16,13 +16,18 @@ runner autocomplete / inputs) causes noticeable lag.
 | 5 — Reduce CD frequency (zoneless / `runOutsideAngular`) | ⬜ Not done — optional follow-up |
 | 6 — Minor cleanups | ✅ Mostly done — remaining `console.log`s are intentional (see below) |
 
-Remaining before this plan can be closed:
+Verified on 2026-12-05 (user-reported):
 
-1. **Runtime verification** (§4 checklist) — the fix is implemented and compiles, but has not
-   yet been profiled against a large schedule.
-2. **Locale-switch spot check** — the one regression risk called out in §5.2. No locale-change
-   signal was added; the implementation relies on language switching re-navigating/rebuilding
-   views. This needs one manual pass (§4).
+- Perceived speed on the edit table is improved.
+- Live language switch still re-renders dates/durations — the re-navigation path from §5.2
+  works; no locale-change signal needed.
+
+Remaining (optional):
+
+1. **Full regression checklist** (§4) — shared components were converted to `OnPush`; the other
+   consumer screens (calendar, donations, public schedule list, …) could use a glance.
+2. **Step 5** (zoneless / `runOutsideAngular`) — only if profiling ever shows residual
+   keystroke cost.
 
 ---
 
@@ -218,13 +223,14 @@ All steps 1–4 and the relevant part of 6 are implemented. What remains:
 - `npm run build` — **succeeds** on `fix/schedule-editor-lagg` with steps 1–4 in place.
 - Runtime behavior is **not yet verified** — the checks below are still open.
 
-### Verification steps (open)
+### Verification steps
 
-- Reproduce with a large schedule (e.g. 100+ lines). Use Angular DevTools "Profiler" (or Chrome
-  Performance) to confirm change-detection duration per keystroke drops from seconds to <16ms.
-- Confirm: clicking Edit opens the editor immediately; typing in the runner search and inputs is
-  smooth; availability warning colors and formatted dates/durations still render correctly;
-  save/publish still work; drag-drop reorder still recomputes the schedule.
+- ✅ (2026-12-05, user-reported) Perceived speed on the edit table improved on a large schedule;
+  live language switch re-renders dates/durations correctly.
+- Optional formal check: use Angular DevTools "Profiler" (or Chrome Performance) to confirm
+  change-detection duration per keystroke drops from seconds to <16ms.
+- Remaining glance: availability warning colors, save/publish, drag-drop reorder, and the other
+  `OnPush`-converted shared components' consumer screens (see §4 checklist).
 
 ## 5. Compatibility / blast-radius analysis
 
@@ -253,11 +259,10 @@ checked — not just the edit table.
    Their output depends on the **runtime locale**. The implementation took the re-navigation
    path: `LocaleService.useLanguage()` → route change → view rebuild → input setters re-run.
    No locale-change signal was added.
-   - ⚠️ **Open:** manually verify that switching language live still updates dates/durations on
-     calendar, donations, and schedule screens. If a screen keeps a stale date after a live
-     language switch, the remedy is the safeguard from the original plan: expose a locale-change
-     signal/observable from the temporal service, recompute the cached string, and
-     `markForCheck()` on it.
+   - ✅ **Verified (2026-12-05):** live language switching still updates dates/durations.
+     Should a future screen ever keep a stale date after a live language switch, the remedy is
+     the safeguard from the original plan: expose a locale-change signal/observable from the
+     temporal service, recompute the cached string, and `markForCheck()` on it.
 
 3. **`OnPush` on the shared cell components — SAFE because inputs change by reference.**
    - `[dateTime]="line.date"` / `run.date`: reassigned as new `Temporal` objects in
