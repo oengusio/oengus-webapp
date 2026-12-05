@@ -75,7 +75,7 @@
     "@types/moment-timezone": "^0.5.30",
     "@types/node": "~25.6.0",
     "@typescript-eslint/types": "^8.60.1",
-    "angular-eslint": "22.7.0",
+    "angular-eslint": "^22.8.0",
     "eslint": "^10.14.0",
     "istanbul-lib-instrument": "^6.0.3",
     "jasmine-core": "~6.3.0",

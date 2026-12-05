@@ -145,8 +145,6 @@ export class EditComponent implements OnInit, OnDestroy {
 
     const oneHour = Temporal.Duration.from({hours: 1});
 
-    console.log(this.marathonService.marathon.startDate);
-
     const timelineEl = document.getElementById('timeline');
 
     if (!timelineEl) {
@@ -473,6 +471,8 @@ export class EditComponent implements OnInit, OnDestroy {
         this.timebar,
       );
     }
+
+    this.lines = [...this.lines];
   }
 
   moveToSchedule(index: number): void {
@@ -494,6 +494,7 @@ export class EditComponent implements OnInit, OnDestroy {
 
     if (run) {
       this.lines.splice(index, 1);
+      this.lines = [...this.lines];
     }
   }
 

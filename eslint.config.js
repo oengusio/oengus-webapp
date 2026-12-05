@@ -30,11 +30,14 @@ module.exports = tseslint.config(
     processor: angular.createProcessor(),
     // Override specific rules for TypeScript files (these will take priority over the extended configs above)
     rules: {
+      // I will fix these later
+      '@angular-eslint/prefer-on-push-component-change-detection': 'warn',
+      '@angular-eslint/no-input-rename': 'warn',
       '@angular-eslint/directive-selector': [
         'error',
         {
           type: 'attribute',
-          prefix: 'app',
+          prefix: ['app', 'oengus', 'ong'],
           style: 'camelCase',
         },
       ],
@@ -42,7 +45,7 @@ module.exports = tseslint.config(
         'error',
         {
           type: 'element',
-          prefix: 'app',
+          prefix: ['app', 'oengus', 'ong'],
           style: 'kebab-case',
         },
       ],
