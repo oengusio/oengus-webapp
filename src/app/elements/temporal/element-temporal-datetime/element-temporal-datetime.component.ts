@@ -18,8 +18,6 @@ export class ElementTemporalDatetimeComponent {
   private _dateTime: string | Temporal.ZonedDateTime = this.temporal.now;
   private _format: dateTimeFormatKey = 'mediumDateTime';
 
-  // Formatted output is cached and only recomputed when an input changes,
-  // instead of parsing + formatting on every change-detection cycle.
   protected formatted = '';
 
   @Input()

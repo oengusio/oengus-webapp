@@ -472,8 +472,6 @@ export class EditComponent implements OnInit, OnDestroy {
       );
     }
 
-    // Reassign the array reference (keeping the same line objects) so child
-    // tables notice the change and recompute derived state (e.g. availability).
     this.lines = [...this.lines];
   }
 
@@ -496,7 +494,6 @@ export class EditComponent implements OnInit, OnDestroy {
 
     if (run) {
       this.lines.splice(index, 1);
-      // Reassign so child tables notice the removal and recompute derived state.
       this.lines = [...this.lines];
     }
   }

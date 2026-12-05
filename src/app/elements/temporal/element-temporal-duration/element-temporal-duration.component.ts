@@ -16,9 +16,7 @@ export class ElementTemporalDurationComponent {
 
   private _duration = 'PT0S';
 
-  // Formatted output is cached and only recomputed when `duration` changes,
-  // instead of being recomputed on every change-detection cycle.
-  protected formatted = this.temporal.duration.toHumanReadable(this._duration);
+  protected formatted = '00:00:00';
 
   @Input()
   public set duration(value: string) {

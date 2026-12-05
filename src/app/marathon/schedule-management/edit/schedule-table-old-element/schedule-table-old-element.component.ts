@@ -66,15 +66,8 @@ export class ScheduleTableOldElementComponent implements OnChanges {
   expanded = new Set<number>();
   estimateChangedDebounce = debounce(this.estimateChanged, 500);
 
-  // Precomputed availability flags. These are recomputed only when the `lines`
-  // or `availabilities` inputs change (see ngOnChanges), instead of parsing
-  // Temporal dates in template bindings on every change-detection cycle.
   private lineAvailability = new Map<V2ScheduleLine, boolean>();
   private runnerAvailability = new Map<LineRunner, boolean>();
-
-  // Stable identity keys for `@for` tracking. Saved lines track by their id;
-  // unsaved lines (id === -1) get a stable client-side key so reordering /
-  // array reassignment does not needlessly recreate their DOM rows.
   private lineKeys = new WeakMap<V2ScheduleLine, string>();
   private nextLineKey = 0;
 
@@ -94,8 +87,6 @@ export class ScheduleTableOldElementComponent implements OnChanges {
   public toggleExpand(linePosition: number, openOnly = false): void {
     toggleTableExpand(this.expanded, linePosition, openOnly);
     this.expanded = new Set(this.expanded);
-    // OnPush: this can be called directly by the parent (via ViewChild), so
-    // it must explicitly request a re-check.
     this.cdr.markForCheck();
   }
 
@@ -192,8 +183,6 @@ export class ScheduleTableOldElementComponent implements OnChanges {
 
   toggleCollapseAll(open: boolean): void {
     this.showAllCustomData = open;
-    // OnPush: called directly by the parent (via ViewChild), so it must
-    // explicitly request a re-check.
     this.cdr.markForCheck();
   }
 

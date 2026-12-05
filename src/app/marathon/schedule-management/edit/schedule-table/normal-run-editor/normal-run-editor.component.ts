@@ -125,8 +125,6 @@ export class NormalRunEditorComponent implements OnInit {
       });
 
       this.userSearch[position] = combinedItems;
-      // OnPush: the autocomplete `[data]` binding won't refresh from an async
-      // subscription without an explicit mark-for-check.
       this.cdr.markForCheck();
     });
   }

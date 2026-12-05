@@ -15,8 +15,6 @@ export class SimpleMdComponent {
   private readonly markdown = inject(MarkdownService);
 
   private _data = '';
-  // Rendered markdown is cached and only recomputed when `data` changes,
-  // instead of being re-rendered on every change-detection cycle.
   protected markdownText = '';
 
   @Input()
