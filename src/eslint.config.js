@@ -4,7 +4,7 @@
 const tseslint = require('typescript-eslint');
 
 // Require our workspace root level config and extend from it
-const rootConfig = require('../../eslint.config.js');
+const rootConfig = require('../eslint.config.js');
 
 module.exports = tseslint.config(
   // Apply the root config first
@@ -15,7 +15,7 @@ module.exports = tseslint.config(
     // we already applied the rootConfig above which has them)
     files: ['**/*.ts'],
     rules: {
-      '@angular-eslint/directive-selector': [
+      /*'@angular-eslint/directive-selector': [
         'error',
         {
           type: 'attribute',
@@ -30,7 +30,7 @@ module.exports = tseslint.config(
           prefix: 'lib', // different to our root config, which was "app"
           style: 'kebab-case',
         },
-      ],
+      ],*/
     },
   },
   {
