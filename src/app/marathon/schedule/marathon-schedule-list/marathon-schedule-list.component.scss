@@ -1,5 +1,6 @@
 @use '../../../../assets/table';
 @use '../../../../assets/table/variables' as table-vars;
+@use 'sass:color';
 
 .schedule-container {
   display: flex;
@@ -25,12 +26,12 @@
       @media (max-width: 500px) {
         grid-template-columns: 1fr 1fr;
       }
-  
+
       &.setup-block {
         border-left-color: white;
       }
     }
-    
+
     .run-left {
       flex-direction: column-reverse;
       justify-content: flex-end;
@@ -85,7 +86,7 @@
       }
     }
 
-    .setup-line {  
+    .setup-line {
       flex-direction: row;
       width: 100%;
       max-width: 200px;
@@ -196,7 +197,7 @@
 
       &:hover {
         background-color: white;
-        
+
         fa-icon {
           color: table-vars.$info-color;
         }
@@ -352,7 +353,7 @@
     flex-wrap: wrap;
     gap: 0.5rem;
     align-items: center;
-    color: lighten(table-vars.$info-color, 20%);
+    color: color.adjust(table-vars.$info-color, $lightness: 20%);
 
     .runner-line-name {
       display: inline-flex;
@@ -363,10 +364,10 @@
   }
 
   .runner-line-type {
-    color: lighten(table-vars.$info-color, 20%);
+    color: color.adjust(table-vars.$info-color, $lightness: 20%);
   }
 
-  > .day {	
+  > .day {
     padding: calc(var(--spacing) / 2);
     background-color: table-vars.$info-color;
     font-weight: 700;
@@ -381,7 +382,7 @@
 
   > .run.current-run {
     border-left-color: table-vars.$primary-color;
-    
+
     .run-left {
       border-left-color: table-vars.$primary-color;
       background-color: white;

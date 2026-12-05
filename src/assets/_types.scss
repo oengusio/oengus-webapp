@@ -1,10 +1,12 @@
+@use 'sass:meta';
+
 ////
 // A collection of function for advanced type checking
 // @author Kitty Giraudel
 ////
 
 @function is-number($value) {
-  @return type-of($value) == 'number';
+  @return meta.type-of($value) == 'number';
 }
 
 @function is-time($value) {

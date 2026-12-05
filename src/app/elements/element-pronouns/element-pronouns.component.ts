@@ -36,7 +36,6 @@ export class ElementPronounsComponent implements OnInit {
   async ngOnInit(): Promise<void> {
     const tagsInput = this.pronounsInput.nativeElement;
 
-
     const placeholder = await firstValueFrom(
       this.translateService.get('user.settings.pronouns.hint')
     );
@@ -47,7 +46,7 @@ export class ElementPronounsComponent implements OnInit {
     this.pronounsTagsInput = new BulmaTagsInput(tagsInput, {
       noResultsLabel: noResults,
       selectable: false,
-      freeInput: false,
+      freeInput: true,
       placeholder,
       caseSensitive: false,
       trim: true,

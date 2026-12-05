@@ -1,4 +1,14 @@
 @if (marathon.submitsOpen && !archived) {
+  @if (marathon.submissionsStartDate && marathon.submissionsEndDate) {
+    <div class="has-text-centered mt-3 mb-2">
+      <p>{{ 'homepage.marathons.open' | translate }}</p>
+      <p>
+        {{'marathon.home.from' | translate }} <app-element-temporal-datetime [dateTime]="marathon.submissionsStartDate" format="shortDateTime" /> -
+        {{'marathon.home.to' | translate }} <app-element-temporal-datetime [dateTime]="marathon.submissionsEndDate" format="shortDateTime" />
+      </p>
+    </div>
+  }
+
   <div class="content has-text-centered pt-4">
     @if (loggedIn) {
       <a routerLink="./submit" class="button is-large is-primary">

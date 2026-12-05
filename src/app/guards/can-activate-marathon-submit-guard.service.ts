@@ -21,7 +21,7 @@ export class CanActivateMarathonSubmitGuard  {
       return this.router.navigate(['/403'], { skipLocationChange: true });
     }
 
-    if (!this.userService.user && !this.marathonService.marathon) {
+    if (!this.userService.user || !this.marathonService.marathon) {
       return new Promise<boolean>((resolve) => {
         resolve(
           firstValueFrom(
