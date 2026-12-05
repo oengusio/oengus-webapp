@@ -5,46 +5,67 @@ Symptom: On marathons with a **large schedule**, clicking the **Edit** (expand) 
 the schedule table is slow (several seconds), and typing anywhere on the page (especially the
 runner autocomplete / inputs) causes noticeable lag.
 
+## Status (updated 2026-12-05)
+
+| Step | Status |
+| ---- | ------ |
+| 1 — Memoize expensive getters + `OnPush` on leaf components | ✅ Done |
+| 2 — Precompute availability flags | ✅ Done |
+| 3 — `OnPush` on the schedule-edit subtree | ✅ Done (scoped down, as advised in §5.5) |
+| 4 — Stable `@for` track keys | ✅ Done |
+| 5 — Reduce CD frequency (zoneless / `runOutsideAngular`) | ⬜ Not done — optional follow-up |
+| 6 — Minor cleanups | ✅ Mostly done — remaining `console.log`s are intentional (see below) |
+
+Remaining before this plan can be closed:
+
+1. **Runtime verification** (§4 checklist) — the fix is implemented and compiles, but has not
+   yet been profiled against a large schedule.
+2. **Locale-switch spot check** — the one regression risk called out in §5.2. No locale-change
+   signal was added; the implementation relies on language switching re-navigating/rebuilding
+   views. This needs one manual pass (§4).
+
 ---
 
 ## 1. Root cause summary
 
-The table renders one row per schedule line and, for each row, evaluates several **expensive
+The table renders one row per schedule line and, for each row, evaluated several **expensive
 expressions directly inside template bindings** (method calls and getters). None of the involved
-components use `OnPush` change detection. Because the app runs on **zone.js + default change
-detection**, *every* asynchronous event on the page — including **every keystroke** — triggers a
-full change-detection pass that re-executes all of those expensive expressions for **every row**.
+components used `OnPush` change detection. Because the app runs on **zone.js + default change
+detection**, *every* asynchronous event on the page — including **every keystroke** — triggered a
+full change-detection pass that re-executed all of those expensive expressions for **every row**.
 
 For a large schedule this becomes O(lines × runners × availabilities) of heavy work
 (Markdown rendering + `Temporal` parsing) on every keystroke and every expand click, which is
-what produces the multi-second stalls and typing lag.
+what produced the multi-second stalls and typing lag.
 
-### The expensive per-row work executed on every CD cycle
+### The expensive per-row work executed on every CD cycle (before the fix)
 
 Location: `schedule-table-old-element.component.html`
 
 1. **Markdown re-rendered every cycle** (`app-simple-md`)
-   - `simple-md.component.ts` exposes `get markdownText()` which calls
+   - `simple-md.component.ts` exposed `get markdownText()` which called
      `markdown.renderInlineSimple(this.data)` on **every** change detection.
    - Used for **`line.game`** and **`line.category`** on every row (2× per line) plus the
      setup-block text. `markdown-it` is comparatively expensive; running it thousands of times
-     per keystroke dominates the cost.
+     per keystroke dominated the cost.
 
 2. **Temporal parsing/formatting every cycle** (`app-element-temporal-datetime`,
    `app-element-temporal-duration`)
-   - `element-temporal-datetime.component.ts` has `get date()` → `temporal.parseDate(...)`, and
-     the template calls `temporal.format.format(date, format)` on every CD.
+   - `element-temporal-datetime.component.ts` had `get date()` → `temporal.parseDate(...)`, and
+     the template called `temporal.format.format(date, format)` on every CD.
    - Rendered ~2× (time + day header) per line, plus 2× duration (estimate + setup).
 
 3. **Availability checks as template method calls**
    - `[class]="{ 'is-warning': !matchesAvailabilities(line) }"` and
      `[class]="{ 'has-text-warning': !isAvailable(line, runner) }"`.
-   - `matchesAvailabilities()` iterates all runners; `isAvailable()` parses `Temporal` dates for
+   - `matchesAvailabilities()` iterated all runners; `isAvailable()` parsed `Temporal` dates for
      **every availability of every runner** via `temporalService.parseDate(...)` — all executed
      on every CD cycle, for every row and every runner.
 
-4. **`shouldShowDay(i)` / `getRowParity(i)`** are also method calls in bindings (cheaper, but
-   still run every cycle for every row).
+4. **`shouldShowDay(i)` / `getRowParity(i)`** were method calls in bindings (cheaper, but
+   still ran every cycle for every row). These remain method calls, but are now light: with
+   `OnPush` on the table they only run when the table actually re-checks, and they do no
+   parsing or rendering.
 
 ### Why typing lags specifically
 
@@ -53,19 +74,20 @@ Location: `schedule-table-old-element.component.html`
   page, which re-runs all the per-row work above across the entire (large) table.
 - Note: the game/category/console inputs already use `[ngModelOptions]="{ updateOn: 'blur' }"`,
   which limits *model* updates, but does **not** stop change detection from firing on keydown/keyup
-  events, so the heavy bindings still re-run while typing.
+  events, so the heavy bindings still re-ran while typing. With `OnPush` on the table subtree,
+  these keystrokes no longer reach the table at all (no changed inputs, no `markForCheck`).
 
 ### Why clicking "Edit" takes seconds
 
 - `toggleExpand()` does `this.expanded = new Set(this.expanded)` (reassign to trigger CD) and
   causes the row's detail to render `app-normal-run-editor`. That instantiation itself is fine,
-  but the accompanying change-detection pass re-evaluates every expensive binding for the whole
-  table (see above). On a large schedule that single pass is what takes seconds.
+  but the accompanying change-detection pass re-evaluated every expensive binding for the whole
+  table (see above). On a large schedule that single pass is what took seconds.
 
 ### Secondary contributors
 
-- **`changeDetection: ChangeDetectionStrategy.Eager`** is set on these components (and ~20 others).
-  `Eager` **is** a valid Angular 22 change-detection strategy — confirmed by a clean
+- **`changeDetection: ChangeDetectionStrategy.Eager`** is set on most components in this project
+  (~127 files). `Eager` **is** a valid Angular 22 change-detection strategy — confirmed by a clean
   `ng build` (no TS errors) against `@angular/core@22.0.7`. However, at runtime Angular reduces the
   strategy to a single boolean on `ComponentDef`:
   `readonly onPush: boolean; /** Whether or not this component's ChangeDetectionStrategy is OnPush */`
@@ -73,10 +95,10 @@ Location: `schedule-table-old-element.component.html`
   components get `onPush: false`, i.e. they are **dirty-checked on every change-detection tick** —
   the same eager behavior as the legacy `Default`. Nothing shields the heavy table from unrelated
   events (e.g. keystrokes). The fix is to switch the hot components to **`OnPush`**.
-- **`@for (line of lines; track line)`** tracks by object identity. `computeSchedule()` mutates
-  the existing line objects (good, identity preserved), but any flow that replaces the `lines`
-  array (e.g. after `submit()` sets `this.lines = newLines`) forces a full re-create of every row.
-- `scheduleDrop()` logs `console.log({ ...event })` on every drag drop (minor).
+- **`@for (line of lines; track line)`** tracked by object identity. `computeSchedule()` mutates
+  the existing line objects (good, identity preserved), but any flow that replaced the `lines`
+  array (e.g. after `submit()` sets `this.lines = newLines`) forced a full re-create of every row.
+- `scheduleDrop()` logged `console.log({ ...event })` on every drag drop (minor).
 
 ---
 
@@ -86,80 +108,100 @@ The goal is to stop re-computing expensive values on every change-detection cycl
 complementary approaches: (A) memoize/cache the expensive computations, and (B) reduce how often
 change detection runs and how much it touches.
 
-### Step 1 — Convert expensive getters to pure pipes or cached values (highest impact)
+### Step 1 — Convert expensive getters to cached values (highest impact) — ✅ Done
 
-- **`simple-md`**: Replace the `get markdownText()` getter with either
-  - a **pure pipe** (`| simpleMd`) so Angular only re-renders when `data` changes, **or**
-  - compute the rendered HTML in `ngOnChanges`/setter and store it in a field.
-  - Mark the component `ChangeDetectionStrategy.OnPush`.
-- **`element-temporal-datetime`** and **`element-temporal-duration`**: compute the formatted string
-  in a setter / `ngOnChanges` (inputs: `dateTime`/`duration`/`format`) and bind to a plain field,
-  instead of `get date()` + `format.format(...)` in the template. Mark them `OnPush`.
-  - Locale changes (`changeLocale`) currently rely on CD to re-run the getter; if switching to
-    cached values, recompute on a locale-change signal/observable or accept that locale changes
-    require re-navigation. (Verify with `TemporalServiceService.changeLocale` usage.)
+- **`simple-md`**: the `get markdownText()` getter was replaced with an `@Input() set data(...)`
+  setter that renders once and stores the result in a plain `markdownText` field
+  (`simple-md.component.ts`). Component marked `ChangeDetectionStrategy.OnPush`.
+- **`element-temporal-datetime`**: parse + format now happens in `updateFormatted()`, called from
+  the `dateTime` / `format` input setters; the template binds to the cached `formatted` field.
+  Component marked `OnPush`.
+- **`element-temporal-duration`**: same pattern — `toHumanReadable()` runs in the `duration`
+  setter, template binds to `formatted`. Component marked `OnPush`.
+- Locale handling: no locale-change signal/observable was added. Language switching goes through
+  `LocaleService.useLanguage()` → route change → view rebuild, which re-runs the input setters.
+  This is the accepted trade-off (see §5.2); the live language switch still needs one manual
+  verification pass (§4).
 
-### Step 2 — Precompute availability state instead of template method calls
+### Step 2 — Precompute availability state instead of template method calls — ✅ Done
 
-- Remove `matchesAvailabilities(line)` / `isAvailable(line, runner)` calls from template bindings.
-- Precompute an availability map/flags whenever the relevant inputs change:
-  - when `lines` change (add/remove/reorder), when `computeSchedule()` recomputes dates, and when
-    `availabilities` (`allAvailabilities`) is updated (`loadAvailabilitiesForRunner`).
-- Store results on the line/row view-model (e.g. `line.__available: boolean`, or a parallel
-  `Map<lineId, boolean>`) and bind to those precomputed values.
-- Optionally memoize `temporalService.parseDate` results for availability `from`/`to` strings,
-  since the same availability strings are parsed repeatedly.
+- `matchesAvailabilities(line)` / `isAvailable(line, runner)` were removed from template bindings.
+- `schedule-table-old-element.component.ts` now holds two precomputed maps:
+  `lineAvailability: Map<V2ScheduleLine, boolean>` and `runnerAvailability: Map<LineRunner, boolean>`,
+  rebuilt in `recomputeAvailabilities()`, which runs from `ngOnChanges` whenever the `lines` or
+  `availabilities` input references change.
+- The template binds to `isLineAvailable(line)` / `isRunnerAvailable(runner)` — O(1) map lookups,
+  no `Temporal` parsing in the CD hot path.
+- `edit.component.ts` supports this by reassigning the array after in-place mutations
+  (`this.lines = [...this.lines]` in `computeSchedule()` and `removeScheduleLine()`), so the
+  child's `ngOnChanges` fires and the maps stay fresh.
+- **Not done (micro-optimization, still open):** memoizing `temporalService.parseDate` results for
+  availability `from`/`to` strings. Inside `recomputeAvailabilities()` the same availability
+  strings are still parsed once per line × runner. This only runs on input changes now (not per
+  keystroke), so it is low priority.
 
-### Step 3 — Adopt `OnPush` on the table + editor components
+### Step 3 — Adopt `OnPush` on the table + editor components — ✅ Done (scoped down)
 
-- Set `ChangeDetectionStrategy.OnPush` (replacing `Eager`) on:
+- `ChangeDetectionStrategy.OnPush` (replacing `Eager`) is set on exactly the planned set:
   - `schedule-table-old-element.component.ts`
   - `normal-run-editor.component.ts`, `setup-block-editor.component.ts`
-  - the per-cell element components (`simple-md`, `element-temporal-datetime`,
-    `element-temporal-duration`, `element-table-cell`, `element-table-detail`).
+  - `simple-md`, `element-temporal-datetime`, `element-temporal-duration`,
+    `element-table-cell`, `element-table-detail`
+  - (`submit-header.component.ts` was also converted; harmless bonus.)
 - With `OnPush`, keystrokes in unrelated inputs no longer force the big table to re-check.
-- Ensure mutations that must reflect in the UI trigger CD correctly:
-  - Continue the existing `expanded = new Set(expanded)` reassignment pattern (already OnPush-safe).
-  - After mutating `lines` in place (`computeSchedule`, drag-drop, add/remove), either reassign
-    `this.lines = [...this.lines]` or call `ChangeDetectorRef.markForCheck()`.
-- Audit the whole project's `ChangeDetectionStrategy.Eager` usage (20+ files) and standardize on a
-  valid strategy; confirm whether it was intended to be `OnPush`. Note: `Eager` is valid and
-  compiles, but behaves as "check on every tick" (`onPush: false`), so it does **not** provide any
-  performance isolation — only `OnPush` does.
+- OnPush-safety measures added:
+  - The existing `expanded = new Set(expanded)` reassignment pattern kept, plus
+    `ChangeDetectorRef.markForCheck()` in `toggleExpand()` and `toggleCollapseAll()` since the
+    parent calls those through a `ViewChild`.
+  - `edit.component.ts` reassigns `this.lines = [...this.lines]` after in-place mutations
+    (`computeSchedule()`, `removeScheduleLine()`).
+- Deliberately **not** done: a project-wide sweep of the ~127 remaining `Eager` components
+  (per §5.5). `edit.component.ts` itself stays `Eager` — it is the parent; the perf isolation
+  comes from the `OnPush` children below it.
+- Also deliberately not changed: the deprecated, unused
+  `edit/schedule-table/schedule-table.component.ts` (still `Eager`, still has a `console.log`
+  in `scheduleDrop`). It is not rendered by `edit.component.html`. Delete or fix it only if it
+  is ever revived.
 
-### Step 4 — Improve `@for` tracking
+### Step 4 — Improve `@for` tracking — ✅ Done
 
-- Give schedule lines a stable identity for tracking. Since `id` is `-1` for new/custom lines,
-  introduce a stable client-side key (e.g. a generated `_key`/uuid assigned when the line is
-  created/loaded) and use `track line._key`.
-- This prevents unnecessary DOM re-creation when the `lines` array is replaced (e.g. after save).
+- `trackLine(line)` in `schedule-table-old-element.component.ts`: saved lines track by `id`;
+  unsaved lines (`id === -1`) get a stable client-side key (`new-N`) stored in a `WeakMap`
+  keyed by the line object. Template uses `@for (line of lines; track trackLine(line))`.
+- Prevents unnecessary DOM re-creation when the `lines` array is replaced (e.g. after save).
 
-### Step 5 — Reduce change-detection frequency from typing (optional but effective)
+### Step 5 — Reduce change-detection frequency from typing (optional, still open)
 
-- The autocomplete already debounces the network call via `minQueryLength`, but consider:
-  - Running the runner-search subscription / heavy handlers outside Angular
-    (`NgZone.runOutsideAngular`) and re-entering only when results are ready, **or**
-  - Moving toward a **zoneless** setup (Angular 22 supports `provideZonelessChangeDetection()`),
-    which — combined with `OnPush` + signals — eliminates keystroke-triggered global CD entirely.
-    This is a larger change; treat as a follow-up.
+The steps above already remove the expensive work from the keystroke path, so this step is a
+follow-up, not a requirement, for closing the performance issue.
 
-### Step 6 — Minor cleanups
+- The app still boots with `provideZoneChangeDetection()` (`src/main.ts`); no
+  `runOutsideAngular` around the autocomplete.
+- If profiling shows residual keystroke cost, in order of effort:
+  1. Run the runner-search subscription / heavy handlers outside Angular
+     (`NgZone.runOutsideAngular`) and re-enter only when results are ready.
+  2. Move toward a **zoneless** setup (Angular 22 supports `provideZonelessChangeDetection()`),
+     which — combined with `OnPush` + signals — eliminates keystroke-triggered global CD
+     entirely. This is app-wide in blast radius; do not bundle it into this fix.
 
-- Remove `console.log({ ...event })` in `scheduleDrop()` and `console.log(...)` in
-  `edit.component.ts` `initTimeline()`.
-- The `estimateChangedDebounce` (lodash `debounce`, 500ms) is fine; keep it.
+### Step 6 — Minor cleanups — ✅ Mostly done
+
+- Removed: `console.log({ ...event })` in the old table's `scheduleDrop()` and the
+  `console.log(...)` in `edit.component.ts` `initTimeline()`.
+- Kept intentionally: the error-path `console.log`s in `edit.component.ts`
+  (`save()`/`publish()` catch blocks) — they aid debugging failed saves and do not run on CD.
+- The `estimateChangedDebounce` (lodash `debounce`, 500ms) is unchanged; keep it.
 
 ---
 
-## 3. Suggested implementation order for the executing LLM
+## 3. Suggested implementation order
 
-1. **Step 1** (memoize `simple-md` + temporal element components, add `OnPush`) — biggest win,
-   low risk. Verify rendering + locale switching still work.
-2. **Step 2** (precompute availability flags) — removes the remaining per-cycle `Temporal` work.
-3. **Step 3** (`OnPush` on table + editor, replace `Eager`) — stops keystrokes from re-checking
-   the table. Add `markForCheck()` / array reassignment where in-place mutations occur.
-4. **Step 4** (stable `track` key).
-5. **Step 5/6** (zoneless / cleanup) — optional follow-ups.
+All steps 1–4 and the relevant part of 6 are implemented. What remains:
+
+1. **Runtime verification** (§4) — profile the edit table against a large schedule.
+2. **Locale-switch spot check** (§4, checklist item 2).
+3. Optional follow-ups, only if profiling still shows problems: Step 5, and the availability
+   `parseDate` memoization noted in Step 2.
 
 ## 4. How to verify the fix
 
@@ -171,7 +213,12 @@ change detection runs and how much it touches.
 - `npm run lint` — **clean**, zero ESLint errors/warnings.
 - Tests — none yet (being written separately). No test baseline available.
 
-### Verification steps
+### Post-implementation build status (captured 2026-12-05)
+
+- `npm run build` — **succeeds** on `fix/schedule-editor-lagg` with steps 1–4 in place.
+- Runtime behavior is **not yet verified** — the checks below are still open.
+
+### Verification steps (open)
 
 - Reproduce with a large schedule (e.g. 100+ lines). Use Angular DevTools "Profiler" (or Chrome
   Performance) to confirm change-detection duration per keystroke drops from seconds to <16ms.
@@ -181,8 +228,8 @@ change detection runs and how much it touches.
 
 ## 5. Compatibility / blast-radius analysis
 
-The components proposed for change are **shared across the whole app**, so the executing LLM must
-treat them as shared API and test the downstream screens — not just the edit table.
+The components changed are **shared across the whole app**, so downstream screens must be
+checked — not just the edit table.
 
 ### Consumers of the shared components
 
@@ -197,37 +244,36 @@ treat them as shared API and test the downstream screens — not just the edit t
 
 ### Risk per change
 
-1. **Memoize `simple-md` (pure pipe or `ngOnChanges` cache) — LOW RISK.**
+1. **Memoize `simple-md` — LOW RISK. ✅ Implemented as planned.**
    Every consumer binds `[data]` to a string or a `| translate` output; value changes always change
-   the string reference, so `ngOnChanges` / a pure pipe recomputes correctly. Markdown output does
-   **not** depend on locale, so there is no hidden refresh dependency. ✅
+   the string reference, so the input setter recomputes correctly. Markdown output does **not**
+   depend on locale, so there is no hidden refresh dependency.
 
-2. **Memoize temporal components — LOW RISK, with ONE thing to verify.**
-   Their output depends on the **runtime locale** (`TemporalServiceService.changeLocale`). Today they
-   only re-render on a locale change because Default change detection re-runs the getter every cycle.
-   If we cache the formatted string we must ensure a language switch still refreshes them.
-   - `LocaleService.useLanguage()` calls `translateRouter.changeLanguage()`, which changes the
-     localized route and typically rebuilds views (re-running `ngOnChanges`), so caching should be
-     safe.
-   - ⚠️ **Safeguard:** either expose a locale-change signal/observable from the temporal service and
-     `markForCheck()` on it, **or** manually verify that switching language live still updates
-     dates/durations on calendar, donations, and schedule screens. This is the only genuine
-     regression risk in the whole plan.
+2. **Memoize temporal components — LOW RISK, one open manual check.**
+   Their output depends on the **runtime locale**. The implementation took the re-navigation
+   path: `LocaleService.useLanguage()` → route change → view rebuild → input setters re-run.
+   No locale-change signal was added.
+   - ⚠️ **Open:** manually verify that switching language live still updates dates/durations on
+     calendar, donations, and schedule screens. If a screen keeps a stale date after a live
+     language switch, the remedy is the safeguard from the original plan: expose a locale-change
+     signal/observable from the temporal service, recompute the cached string, and
+     `markForCheck()` on it.
 
 3. **`OnPush` on the shared cell components — SAFE because inputs change by reference.**
    - `[dateTime]="line.date"` / `run.date`: reassigned as new `Temporal` objects in
      `computeSchedule()` → reference changes → OnPush updates. ✅
    - `[duration]`, `[data]`: primitive strings, new value = new reference. ✅
-   - Watch only for in-place mutation without reassignment (none found among current consumers).
-     Keep the existing `expanded = new Set(expanded)` pattern and add `markForCheck()` /
-     array-spread after in-place `lines` mutations in `edit.component.ts`.
+   - In-place mutation without reassignment was audited; `edit.component.ts` now reassigns
+     `this.lines = [...this.lines]` after in-place mutations, and the `expanded` set
+     reassignment pattern was kept.
 
 4. **Precompute availability flags — NO external impact** (local to the edit table). ✅
+   Freshness depends on the `lines` input reference changing whenever line contents change;
+   `edit.component.ts` guarantees this via array reassignment.
 
-5. **Replacing `ChangeDetectionStrategy.Eager` — SCOPE IT DOWN.**
-   `Eager` appears in ~20 components. Do **not** do a blanket sweep. Convert only the schedule-edit
-   subtree and the specific shared cells being memoized, and test each affected screen. A global
-   change multiplies the OnPush regression surface unnecessarily.
+5. **Replacing `ChangeDetectionStrategy.Eager` — SCOPED DOWN as advised.**
+   `Eager` appears in ~127 components. Only the schedule-edit subtree and the memoized shared
+   cells were converted; the rest were left alone to keep the OnPush regression surface small.
 
 ### Bottom line
 
@@ -235,7 +281,7 @@ No change touches data models, service contracts, or public/HTTP APIs — this i
 change-detection behavior only. The worst-case failure mode is "a value doesn't visually refresh"
 (most plausibly on a live language switch), never broken functionality or data loss.
 
-### Regression test checklist (after implementation)
+### Regression test checklist (after implementation — open)
 
 - Calendar, marathon home, donations table, submit header, profile history, **public** schedule
   list, `run-details` — dates / durations / markdown still render correctly.
@@ -248,15 +294,12 @@ change-detection behavior only. The worst-case failure mode is "a value doesn't 
 - `edit/edit.component.ts` / `.html`
 - `edit/schedule-table-old-element/schedule-table-old-element.component.ts` / `.html`
 - `edit/schedule-table/normal-run-editor/normal-run-editor.component.ts` / `.html`
+- `edit/schedule-table/setup-block-editor/setup-block-editor.component.ts`
+- `edit/schedule-table/schedule-table.component.ts` (deprecated, unused, unchanged)
 - `components/simple-md/simple-md.component.ts`
 - `elements/temporal/element-temporal-datetime/element-temporal-datetime.component.ts` / `.html`
 - `elements/temporal/element-temporal-duration/*`
+- `elements/element-table-cell/element-table-cell.component.ts`
+- `elements/element-table-detail/element-table-detail.component.ts`
 - `services/termporal/temporal-service.service.ts`
 - `assets/table/index.ts`
-
-
-
-
-
-
-
