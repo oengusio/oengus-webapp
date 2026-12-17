@@ -5,7 +5,7 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { MonetaryAmountComponent } from './monetary-amount/monetary-amount.component';
 import { RouterModule } from '@angular/router';
 import { DeleteButtonComponent } from './delete-button/delete-button.component';
-import { LocalizeRouterModule } from '@oengusio/ngx-translate-router';
+import { LocalizeRouterModule } from '@oengus/ngx-translate-router';
 
 @NgModule({
   declarations: [],

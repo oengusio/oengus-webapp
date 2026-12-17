@@ -1,6 +1,6 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { UserService } from '../../../../services/user.service';
 
 @Component({
@@ -10,7 +10,7 @@ import { UserService } from '../../../../services/user.service';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CommonModule,
-        TranslateModule,
+        TranslatePipe,
     ]
 })
 export class HeaderBarDisplayNameComponent {

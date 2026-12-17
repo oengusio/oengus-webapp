@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule, KeyValuePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { ConnectionMeta, connectionMetas, SocialAccount } from '../../../../model/social-account';
 import { SocialPlatform, SocialPlatformName } from '../../../../model/social-platform';
@@ -16,7 +16,7 @@ import { faTrash } from '@fortawesome/free-solid-svg-icons';
         CommonModule,
         KeyValuePipe,
         FormsModule,
-        TranslateModule,
+        TranslatePipe,
         FontAwesomeModule,
     ]
 })

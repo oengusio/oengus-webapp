@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { SavedCategory, SavedGame } from '../../../../model/user-profile-history';
 import { DurationService } from '../../../../services/duration.service';
 import { ElementI18nComponent } from '../../../elements/element-i18n/element-i18n.component';
@@ -14,7 +14,7 @@ import { ElementI18nComponent } from '../../../elements/element-i18n/element-i18
   imports: [
     CommonModule,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
     ElementI18nComponent,
   ],
 })

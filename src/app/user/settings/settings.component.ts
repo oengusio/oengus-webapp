@@ -1,7 +1,7 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { SelfUser } from '../../../model/user';
 import { UserService } from '../../../services/user.service';
@@ -32,7 +32,7 @@ import { NwbSwitchComponent } from '../../components/wizi/switch/switch.componen
   imports: [
     CommonModule,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
     FontAwesomeModule,
     DirectivesModule,
     MfaModalComponent,

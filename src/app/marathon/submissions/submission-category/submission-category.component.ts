@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ChangeDetectionStrategy} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import {Category} from '../../../../model/category';
 import {Marathon} from '../../../../model/marathon';
@@ -17,7 +17,7 @@ import { SimpleMdComponent } from '../../../components/simple-md/simple-md.compo
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CommonModule,
-        TranslateModule,
+        TranslatePipe,
         FontAwesomeModule,
         ElementTemporalDurationComponent,
         OengusCommonModule,

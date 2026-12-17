@@ -1,7 +1,7 @@
 import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 // @ts-expect-error meh.
 import BulmaTagsInput from '@duncte123/bulma-tagsinput';
 import { firstValueFrom } from 'rxjs';
@@ -18,7 +18,7 @@ import { MiscService } from '../../../services/misc.service';
     imports: [
         CommonModule,
         FormsModule,
-        TranslateModule,
+        TranslatePipe,
     ]
 })
 export class ElementPronounsComponent implements OnInit {

@@ -1,6 +1,6 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { Marathon } from '../../../../model/marathon';
 import { faDiscord, faMastodon, faTwitch, faTwitter, faYoutube, faBluesky } from '@fortawesome/free-brands-svg-icons';
@@ -19,7 +19,7 @@ import { ElementTwitchPlayerComponent } from '../../../elements/element-twitch-p
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CommonModule,
-        TranslateModule,
+        TranslatePipe,
         FontAwesomeModule,
         ElementTemporalDatetimeComponent,
         MarathonLocationComponent,

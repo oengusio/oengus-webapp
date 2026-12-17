@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output, OnInit, OnChanges, SimpleChanges, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faCancel, faFloppyDisk, faPencil } from '@fortawesome/free-solid-svg-icons';
 import { SavedCategory } from '../../../../model/user-profile-history';
@@ -15,7 +15,7 @@ import { DirectivesModule } from '../../../directives/directives.module';
   imports: [
     CommonModule,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
     FontAwesomeModule,
     DirectivesModule,
   ],

@@ -1,7 +1,7 @@
 import { Component, EventEmitter, inject, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { OwlDateTimeModule } from '@oengus/angular-datetime-picker';
 import { AutocompleteLibModule } from 'angular-ng-autocomplete';
 import { MarathonSettingsWithHelpfulProps } from '../../../../model/marathon';
@@ -28,7 +28,7 @@ import { NwbSwitchComponent } from '../../../components/wizi/switch/switch.compo
   imports: [
     CommonModule,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
     OwlDateTimeModule,
     AutocompleteLibModule,
     DirectivesModule,

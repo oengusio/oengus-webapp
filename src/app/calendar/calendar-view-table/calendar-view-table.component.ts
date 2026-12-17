@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Marathon } from 'src/model/marathon';
 import { ElementModule } from '../../elements/elements.module';
 import { CalendarViewRowComponent } from '../calendar-view-row/calendar-view-row.component';
@@ -18,7 +18,7 @@ interface CalendarType {
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CommonModule,
-        TranslateModule,
+        TranslatePipe,
         ElementModule,
         CalendarViewRowComponent,
     ]

@@ -1,6 +1,6 @@
 import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faTwitter, faBluesky } from '@fortawesome/free-brands-svg-icons';
 import { MarathonService } from '../../../../services/marathon.service';
@@ -14,7 +14,7 @@ import { ElementShareMastodonComponent } from '../../../elements/element-share-m
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
-    TranslateModule,
+    TranslatePipe,
     FontAwesomeModule,
     ElementShareMastodonComponent,
   ],

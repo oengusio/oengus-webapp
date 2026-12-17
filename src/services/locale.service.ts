@@ -24,7 +24,7 @@ import localeFi from '@angular/common/locales/fi';
 import localeCa from '@angular/common/locales/ca';
 import localeRu from '@angular/common/locales/ru';
 import isoLang from '../assets/languages.json';
-import { LocalizeRouterService } from '@oengusio/ngx-translate-router';
+import { LocalizeRouterService } from '@oengus/ngx-translate-router';
 
 // removed languages have none to no translations
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

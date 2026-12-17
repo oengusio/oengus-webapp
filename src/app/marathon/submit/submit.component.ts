@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
-import { LocalizeRouterModule } from '@oengusio/ngx-translate-router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { LocalizeRouterModule } from '@oengus/ngx-translate-router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { DateTimeAdapter, OwlDateTimeModule } from '@oengus/angular-datetime-picker';
 import { AutocompleteLibModule } from 'angular-ng-autocomplete';
@@ -44,7 +44,7 @@ import { NwbToolTipDirective } from '../../components/wizi/tooltip/tooltip.direc
     CommonModule,
     FormsModule,
     RouterModule,
-    TranslateModule,
+    TranslatePipe,
     LocalizeRouterModule,
     FontAwesomeModule,
     OwlDateTimeModule,

@@ -1,8 +1,8 @@
 import { Component, inject, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
-import { LocalizeRouterModule } from '@oengusio/ngx-translate-router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { LocalizeRouterModule } from '@oengus/ngx-translate-router';
 import { Marathon } from '../../../../model/marathon';
 import { UserService } from '../../../../services/user.service';
 import { MarathonService } from '../../../../services/marathon.service';
@@ -21,7 +21,7 @@ import {
   imports: [
     CommonModule,
     RouterModule,
-    TranslateModule,
+    TranslatePipe,
     LocalizeRouterModule,
     ElementLoginLinkSelectorComponent,
     ElementTemporalDatetimeComponent,

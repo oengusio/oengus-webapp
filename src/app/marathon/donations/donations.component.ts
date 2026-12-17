@@ -1,7 +1,7 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Donation } from '../../../model/donation';
 import { MarathonService } from '../../../services/marathon.service';
 import { DonationService } from '../../../services/donation.service';
@@ -19,7 +19,7 @@ import { ElementTemporalDatetimeComponent } from '../../elements/temporal/elemen
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CommonModule,
-        TranslateModule,
+        TranslatePipe,
         OengusCommonModule,
         OengusMdComponent,
         ElementTemporalDatetimeComponent,

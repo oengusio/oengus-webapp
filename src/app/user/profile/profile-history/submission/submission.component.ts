@@ -1,12 +1,12 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { HistoryGame, HistoryGameCategory, UserProfileHistory } from '../../../../../model/user-profile-history';
 import { RunStatus } from '../../../../../model/category';
 import { ElementTableComponent } from '../../../../elements/element-table/element-table.component';
 import { ElementTableCellComponent } from '../../../../elements/element-table-cell/element-table-cell.component';
 import { ElementTemporalDurationComponent } from '../../../../elements/temporal/element-temporal-duration/element-temporal-duration.component';
-import { LocalizeRouterPipe } from '@oengusio/ngx-translate-router';
+import { LocalizeRouterPipe } from '@oengus/ngx-translate-router';
 import {
   ElementTemporalDistanceComponent
 } from '../../../../elements/temporal/element-temporal-distance/element-temporal-distance.component';
@@ -19,7 +19,7 @@ import { RouterLink } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
-    TranslateModule,
+    TranslatePipe,
     ElementTableComponent,
     ElementTableCellComponent,
     ElementTemporalDurationComponent,

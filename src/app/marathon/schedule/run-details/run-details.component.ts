@@ -1,8 +1,8 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
-import { LocalizeRouterModule } from '@oengusio/ngx-translate-router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { LocalizeRouterModule } from '@oengus/ngx-translate-router';
 import { V2ScheduleLine } from '../../../../model/schedule-line';
 import { ElementModule } from '../../../elements/elements.module';
 import { ComponentsModule } from '../../../components/components.module';
@@ -15,7 +15,7 @@ import { ComponentsModule } from '../../../components/components.module';
     imports: [
         CommonModule,
         RouterModule,
-        TranslateModule,
+        TranslatePipe,
         LocalizeRouterModule,
         ElementModule,
         ComponentsModule,

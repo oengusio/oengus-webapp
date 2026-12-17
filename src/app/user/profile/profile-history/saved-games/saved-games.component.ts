@@ -1,6 +1,6 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { SavedGame } from '../../../../../model/user-profile-history';
 import { ElementTableComponent } from '../../../../elements/element-table/element-table.component';
 import { ElementTableCellComponent } from '../../../../elements/element-table-cell/element-table-cell.component';
@@ -14,7 +14,7 @@ import { ElementTemporalDurationComponent } from '../../../../elements/temporal/
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
-    TranslateModule,
+    TranslatePipe,
     ElementTableComponent,
     ElementTableCellComponent,
     ElementTableRowComponent,

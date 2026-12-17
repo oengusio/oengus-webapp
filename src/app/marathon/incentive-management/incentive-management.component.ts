@@ -1,7 +1,7 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { IncentiveService } from '../../../services/incentive.service';
 import { ActivatedRoute } from '@angular/router';
@@ -22,7 +22,7 @@ import { NwbToolTipDirective } from '../../components/wizi/tooltip/tooltip.direc
   imports: [
     CommonModule,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
     FontAwesomeModule,
     NwbSwitchComponent,
     NwbToolTipDirective,

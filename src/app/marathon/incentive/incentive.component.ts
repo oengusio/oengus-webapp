@@ -1,7 +1,7 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Incentive } from '../../../model/incentive';
 import { MarathonService } from '../../../services/marathon.service';
 import { OengusCommonModule } from '../../oengus-common/oengus-common.module';
@@ -13,7 +13,7 @@ import { OengusCommonModule } from '../../oengus-common/oengus-common.module';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CommonModule,
-        TranslateModule,
+        TranslatePipe,
         OengusCommonModule,
     ]
 })

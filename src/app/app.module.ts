@@ -12,7 +12,7 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { HomepageComponent } from './homepage/homepage.component';
 import { HomepageMetadataResolver } from './resolvers/next-marathons-resolver';
 import { UserModule } from './user/user.module';
-import { provideTranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateLoader, provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { OengusCommonModule } from './oengus-common/oengus-common.module';
 import { AboutComponent } from './about/about.component';
 import { CalendarComponent } from './calendar/calendar.component';
@@ -51,7 +51,7 @@ import {
   LocalizeRouterModule,
   LocalizeRouterSettings,
   ManualParserLoader,
-} from '@oengusio/ngx-translate-router';
+} from '@oengus/ngx-translate-router';
 import { Location } from '@angular/common';
 import { availableLocaleNames } from '../services/locale.service';
 import { HeaderBarUserComponent } from './_layout/header-bar/header-bar-user/header-bar-user.component';
@@ -148,10 +148,6 @@ const appRoutes: Routes = [
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
-    TranslateModule.forRoot({
-      fallbackLang: 'en-GB',
-      loader: provideTranslateLoader(WebpackTranslateLoader),
-    }),
     RouterModule.forRoot(appRoutes, {
       // useHash: false,
       anchorScrolling: 'enabled',
@@ -217,6 +213,10 @@ const appRoutes: Routes = [
     CalendarViewRowComponent,
   ],
   providers: [
+    ...provideTranslateService({
+      fallbackLang: 'en-GB',
+      loader: provideTranslateLoader(WebpackTranslateLoader),
+    }),
     {
       provide: ErrorHandler,
       useValue: Sentry.createErrorHandler({

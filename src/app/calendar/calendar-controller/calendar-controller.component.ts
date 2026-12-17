@@ -2,8 +2,8 @@ import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from 
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
-import { LocalizeRouterModule } from '@oengusio/ngx-translate-router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { LocalizeRouterModule } from '@oengus/ngx-translate-router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faCaretLeft, faCaretRight } from '@fortawesome/free-solid-svg-icons';
 import { ElementModule } from '../../elements/elements.module';
@@ -23,7 +23,7 @@ interface CalendarLinkInfo {
     CommonModule,
     FormsModule,
     RouterModule,
-    TranslateModule,
+    TranslatePipe,
     LocalizeRouterModule,
     FontAwesomeModule,
     ElementModule,

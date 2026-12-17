@@ -1,6 +1,6 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { Marathon } from '../../../model/marathon';
 import { faDesktop } from '@fortawesome/free-solid-svg-icons';
@@ -13,7 +13,7 @@ import { NwbToolTipDirective } from '../../components/wizi/tooltip/tooltip.direc
     changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
-    TranslateModule,
+    TranslatePipe,
     FontAwesomeModule,
     NwbToolTipDirective,
   ],

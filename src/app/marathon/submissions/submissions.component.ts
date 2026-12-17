@@ -2,7 +2,7 @@ import { Component, ElementRef, OnDestroy, OnInit, ViewChild, inject, ChangeDete
 import { CommonModule, KeyValuePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faSearch, faTimes } from '@fortawesome/free-solid-svg-icons';
 import { MarathonService } from '../../../services/marathon.service';
@@ -34,7 +34,7 @@ type AllowedTabs = 'submissions' | 'answers';
         CommonModule,
         KeyValuePipe,
         FormsModule,
-        TranslateModule,
+        TranslatePipe,
         FontAwesomeModule,
         SubmissionLazyLoaderComponent,
         UserLinkComponent,

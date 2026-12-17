@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { V2ScheduleLine } from '../../../../../model/schedule-line';
 import { getRowParity } from '../../../../../assets/table';
 import { ElementTableComponent } from '../../../../elements/element-table/element-table.component';
@@ -16,7 +16,7 @@ import { IdType } from 'vis-timeline/esnext';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CommonModule,
-        TranslateModule,
+        TranslatePipe,
         ElementTableComponent,
         ElementTableRowComponent,
         ElementTableCellComponent,

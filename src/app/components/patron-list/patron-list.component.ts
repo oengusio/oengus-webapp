@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import Patron from '../../../model/patron';
 import { PatreonService } from '../../../services/patreon.service';
 
@@ -11,7 +11,7 @@ import { PatreonService } from '../../../services/patreon.service';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CommonModule,
-        TranslateModule,
+        TranslatePipe,
     ]
 })
 export class PatronListComponent implements OnInit {

@@ -14,7 +14,6 @@ import { SubmitComponent } from './submit/submit.component';
 import { SubmissionResolver } from '../resolvers/submission-resolver';
 import { SubmissionsComponent } from './submissions/submissions.component';
 import { AutocompleteLibModule } from 'angular-ng-autocomplete';
-import { TranslateModule } from '@ngx-translate/core';
 import { SelectionComponent } from './selection/selection.component';
 import { SelectionResolver } from '../resolvers/selection-resolver';
 import { canActivateMarathonSubmitGuard } from '../guards/can-activate-marathon-submit-guard.service';
@@ -46,7 +45,7 @@ import { MarathonScheduleListComponent } from './schedule/marathon-schedule-list
 import { RunDetailsComponent } from './schedule/run-details/run-details.component';
 import { ComponentsModule } from '../components/components.module';
 import { RouterModule, Routes } from '@angular/router';
-import { LocalizeRouterModule } from '@oengusio/ngx-translate-router';
+import { LocalizeRouterModule } from '@oengus/ngx-translate-router';
 import { OverviewComponent } from './schedule-management/overview/overview.component';
 import { ScheduleOverviewResolver } from '../resolvers/schedule-overview-resolver';
 import { CreateComponent } from './schedule-management/create/create.component';
@@ -264,7 +263,6 @@ const marathonRoutes: Routes = [
   ],
   imports: [
     CommonModule,
-    TranslateModule,
     RouterModule.forChild(marathonRoutes),
     LocalizeRouterModule.forChild(marathonRoutes),
     FormsModule,

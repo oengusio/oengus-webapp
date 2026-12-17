@@ -1,8 +1,8 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
-import { LocalizeRouterModule } from '@oengusio/ngx-translate-router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { LocalizeRouterModule } from '@oengus/ngx-translate-router';
 import { getRowParity } from '../../../../../assets/table';
 import { HistoryMarathon } from '../../../../../model/user-profile-history';
 import { ElementTableComponent } from '../../../../elements/element-table/element-table.component';
@@ -19,7 +19,7 @@ import { ElementTemporalDistanceComponent } from '../../../../elements/temporal/
     imports: [
         CommonModule,
         RouterModule,
-        TranslateModule,
+        TranslatePipe,
         LocalizeRouterModule,
         ElementTableComponent,
         ElementTableCellComponent,

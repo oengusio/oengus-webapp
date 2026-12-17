@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { V2ScheduleLine } from '../../../../../model/schedule-line';
 import { getRowParity, toggleTableExpand } from '../../../../../assets/table';
@@ -28,7 +28,7 @@ import {
     changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
-    TranslateModule,
+    TranslatePipe,
     DragDropModule,
     FontAwesomeModule,
     FormsModule,
