@@ -28,9 +28,11 @@
             </app-element-table-cell>
             @let item = getTranslationData(marathon, marathonsList.timeTranslationValue);
             <app-element-table-cell class="time">
-              <app-element-i18n [key]="marathonsList.timeTranslationKey[item.index]" elementKey="duration">
-                <app-element-temporal-distance [dateTime]="item.date"></app-element-temporal-distance>
-              </app-element-i18n>
+              <span [translateSlots]="marathonsList.timeTranslationKey[item.index]">
+                <ng-template translateSlot="duration">
+                  <app-element-temporal-distance [dateTime]="item.date"></app-element-temporal-distance>
+                </ng-template>
+              </span>
             </app-element-table-cell>
           </a>
         }

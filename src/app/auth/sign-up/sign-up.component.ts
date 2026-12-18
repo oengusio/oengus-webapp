@@ -2,7 +2,7 @@ import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService, TranslateSlotDirective, TranslateSlotsComponent } from '@ngx-translate/core';
 import { LocalizeRouterModule } from '@oengus/ngx-translate-router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { SignupDto } from '../../../model/dto/signup-dto';
@@ -24,6 +24,8 @@ import { NotificationService } from '../../../services/notification.service';
     FormsModule,
     RouterModule,
     TranslatePipe,
+    TranslateSlotsComponent,
+    TranslateSlotDirective,
     LocalizeRouterModule,
     FontAwesomeModule,
     ElementModule,
@@ -44,7 +46,7 @@ export class SignUpComponent {
   iconEye = faEye;
   iconEyeSlash = faEyeSlash;
 
-  showNextStep = false;
+  showNextStep = true;
 
   loading = false;
   passwordHidden = true;

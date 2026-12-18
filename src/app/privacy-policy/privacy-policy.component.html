@@ -4,9 +4,11 @@
   </h1>
 
   <p>
-    <app-element-i18n key="aboutPage.privacy.par1" elementKey="oengus-link">
-      <a href="https://oengus.io">https://oengus.io</a>
-    </app-element-i18n>
+    <span translateSlots="aboutPage.privacy.par1">
+      <ng-template translateSlot="oengus-link">
+        <a href="https://oengus.io">https://oengus.io</a>
+      </ng-template>
+    </span>
   </p>
   <p>{{ 'aboutPage.privacy.par2'| translate }}</p>
   <p>{{ 'aboutPage.privacy.par3' | translate }}</p>

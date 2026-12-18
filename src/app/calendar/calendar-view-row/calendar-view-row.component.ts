@@ -1,7 +1,7 @@
 import { Component, inject, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateSlotDirective, TranslateSlotsComponent } from '@ngx-translate/core';
 import { LocalizeRouterModule } from '@oengus/ngx-translate-router';
 import { Marathon } from '../../../model/marathon';
 import { ElementModule } from '../../elements/elements.module';
@@ -17,6 +17,8 @@ import { TemporalServiceService } from '../../../services/termporal/temporal-ser
         CommonModule,
         RouterModule,
         TranslatePipe,
+        TranslateSlotsComponent,
+        TranslateSlotDirective,
         LocalizeRouterModule,
         ElementModule,
         ComponentsModule,
@@ -67,20 +69,6 @@ export class CalendarViewRowComponent {
       'is-primary': isNow,
       'is-info': !isNow,
     };
-  }
-
-  get durationKey(): string {
-    switch (this.durationText) {
-      case 'calendar.endsAt':
-        return 'end-time';
-      case 'calendar.startsAt':
-        return 'start-time';
-      case 'calendar.between':
-        return 'time-range';
-      case 'calendar.allDay':
-      default:
-        return '';
-    }
   }
 
   get durationText(): string {

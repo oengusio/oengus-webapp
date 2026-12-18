@@ -3,9 +3,11 @@
     <h1 class="title">{{ 'register.thank_you' | translate }}</h1>
     <h2 class="subtitle">{{ 'register.email_sent' | translate }}</h2>
     <p>
-      <app-element-i18n key="register.login_hint" elementKey="login-link">
-        <a [routerLink]="'/login'  | localize">{{ 'action.login' | translate }}</a>
-      </app-element-i18n>
+      <span translateSlots="register.login_hint">
+        <ng-template translateSlot="login-link">
+          <a [routerLink]="'/login'  | localize">{{ 'action.login' | translate }}</a>
+        </ng-template>
+      </span>
     </p>
   </div>
 }

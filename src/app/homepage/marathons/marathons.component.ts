@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateSlotDirective, TranslateSlotsComponent } from '@ngx-translate/core';
 import { LocalizeRouterModule } from '@oengus/ngx-translate-router';
 import { HomepageMetadata } from '../../../model/homepage-metadata';
 import { getRowParity } from '../../../assets/table';
@@ -31,6 +31,8 @@ interface TranslationItem {
         CommonModule,
         RouterModule,
         TranslatePipe,
+        TranslateSlotsComponent,
+        TranslateSlotDirective,
         LocalizeRouterModule,
         ElementModule,
     ]

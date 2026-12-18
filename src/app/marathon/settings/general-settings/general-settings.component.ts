@@ -1,7 +1,7 @@
 import { Component, EventEmitter, inject, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateSlotDirective, TranslateSlotsComponent } from '@ngx-translate/core';
 import { OwlDateTimeModule } from '@oengus/angular-datetime-picker';
 import { AutocompleteLibModule } from 'angular-ng-autocomplete';
 import { MarathonSettingsWithHelpfulProps } from '../../../../model/marathon';
@@ -16,7 +16,6 @@ import { UserProfile } from '../../../../model/user-profile';
 import { ConnectionMeta, connectionMetas } from '../../../../model/social-account';
 import { DirectivesModule } from '../../../directives/directives.module';
 import { DescriptionEditorComponent } from './description-editor/description-editor.component';
-import { ElementI18nComponent } from '../../../elements/element-i18n/element-i18n.component';
 import { User } from '../../../../model/user';
 import { NwbSwitchComponent } from '../../../components/wizi/switch/switch.component';
 
@@ -33,7 +32,8 @@ import { NwbSwitchComponent } from '../../../components/wizi/switch/switch.compo
     AutocompleteLibModule,
     DirectivesModule,
     DescriptionEditorComponent,
-    ElementI18nComponent,
+    TranslateSlotsComponent,
+    TranslateSlotDirective,
     NwbSwitchComponent,
   ],
 })

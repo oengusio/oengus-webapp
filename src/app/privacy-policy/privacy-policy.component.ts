@@ -1,7 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslatePipe } from '@ngx-translate/core';
-import { ElementModule } from '../elements/elements.module';
+import { TranslatePipe, TranslateSlotDirective, TranslateSlotsComponent } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-privacy-policy',
@@ -11,7 +10,8 @@ import { ElementModule } from '../elements/elements.module';
   imports: [
     CommonModule,
     TranslatePipe,
-    ElementModule,
+    TranslateSlotsComponent,
+    TranslateSlotDirective,
   ]
 })
 export class PrivacyPolicyComponent {

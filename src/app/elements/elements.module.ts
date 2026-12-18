@@ -27,7 +27,6 @@ import { ElementCountryComponent } from './element-country/element-country.compo
 import { ElementConnectionsComponent } from './element-connections/element-connections.component';
 import { ConnectionSettingsComponent } from './element-connections/connection-settings/connection-settings.component';
 import { ElementPasswordInputComponent } from './element-password-input/element-password-input.component';
-import { ElementI18nComponent } from './element-i18n/element-i18n.component';
 
 @NgModule({
   declarations: [
@@ -51,7 +50,6 @@ import { ElementI18nComponent } from './element-i18n/element-i18n.component';
     ElementTemporalDistanceComponent,
     ElementTemporalRangeComponent,
     ElementPasswordInputComponent,
-    ElementI18nComponent,
     ElementLanguagesComponent,
     ElementCountryComponent,
     ElementTwitchPlayerComponent,
@@ -83,7 +81,6 @@ import { ElementI18nComponent } from './element-i18n/element-i18n.component';
     ElementTemporalDistanceComponent,
     ElementTemporalRangeComponent,
     ElementPasswordInputComponent,
-    ElementI18nComponent,
     ElementLanguagesComponent,
     ElementCountryComponent,
     ElementTwitchPlayerComponent,

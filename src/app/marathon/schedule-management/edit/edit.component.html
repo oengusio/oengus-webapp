@@ -203,9 +203,11 @@
     <div class="columns">
       <div class="column is-fullwidth">
         <small class="mb-2">
-          <app-element-i18n key="marathon.schedule.management.horaro.missingFeature" elementKey="horaro">
-            <a href="https://horaro.org/" target="_blank">{{ 'marathon.schedule.management.horaro.appName' | translate }}</a>
-          </app-element-i18n>
+          <span translateSlots="marathon.schedule.management.horaro.missingFeature">
+            <ng-template translateSlot="horaro">
+              <a href="https://horaro.org/" target="_blank">{{ 'marathon.schedule.management.horaro.appName' | translate }}</a>
+            </ng-template>
+          </span>
         </small>
       </div>
     </div>

@@ -6,11 +6,13 @@
 </div>
 
 <p>
-  <app-element-i18n key="footer.patron.enjoyOengus" elementKey="patronLink">
-    <a href="https://www.patreon.com/oengusio" target="_blank">
-      {{ 'footer.patron.patronLink' | translate }}
-    </a>
-  </app-element-i18n>
+  <span translateSlots="footer.patron.enjoyOengus">
+    <ng-template translateSlot="patronLink">
+      <a href="https://www.patreon.com/oengusio" target="_blank">
+        {{ 'footer.patron.patronLink' | translate }}
+      </a>
+    </ng-template>
+  </span>
 </p>
 
 <p>
