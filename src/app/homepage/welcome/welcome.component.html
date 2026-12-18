@@ -1,4 +1,4 @@
-<div class="box"  [class]="{ 'is-open-fold' : isFoldOpen }">
+<div class="box" [class]="{ 'is-open-fold' : isFoldOpen }">
   <h1 class="title">
     {{ 'homepage.welcomeTitle' | translate }}
   </h1>
@@ -20,31 +20,30 @@
     <p [innerHTML]="'homepage.welcomeText.par4.prod_new' | translate | markdown"></p>
   }
 
+  <!--<br>
 
-  <br>
-
-    <h3 class="title is-3 below-the-fold">
-      {{ 'homepage.plannedFeatures.title' | translate }}
-    </h3>
-    <ul class="below-the-fold">
-      @for (feature of plannedFeatures; track feature) {
-        <li>
+  <h3 class="title is-3 below-the-fold">
+    {{ 'homepage.plannedFeatures.title' | translate }}
+  </h3>
+  <ul class="below-the-fold">
+    @for (feature of plannedFeatures; track feature) {
+      <li>
           <span>
             {{ 'homepage.plannedFeatures.' + feature.key | translate }}
           </span>
-          @if (feature.complete) {
-            <fa-icon [icon]="faCheck" size="sm"></fa-icon>
-          }
-        </li>
-      }
-    </ul>
+        @if (feature.complete) {
+          <fa-icon [icon]="faCheck" size="sm"></fa-icon>
+        }
+      </li>
+    }
+  </ul>
 
-    <div class="is-centered is-fold-trigger">
-      <button class="button" (click)="openFold()">
+  <div class="is-centered is-fold-trigger">
+    <button class="button" (click)="openFold()">
         <span>
           {{ 'homepage.plannedFeatures.title' | translate }}
         </span>
-        <fa-icon [icon]="faAngleDown"></fa-icon>
-      </button>
-    </div>
-  </div>
+      <fa-icon [icon]="faAngleDown"></fa-icon>
+    </button>
+  </div>-->
+</div>
