@@ -15,7 +15,7 @@ interface CalendarType {
     selector: 'app-calendar-view-table',
     templateUrl: './calendar-view-table.component.html',
     styleUrls: ['./calendar-view-table.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         TranslatePipe,

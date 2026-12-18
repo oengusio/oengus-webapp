@@ -1,7 +1,7 @@
-import { Component, inject, Input, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { TranslatePipe, TranslateSlotDirective, TranslateSlotsComponent } from '@ngx-translate/core';
+import { TranslateSlotDirective, TranslateSlotsComponent } from '@ngx-translate/core';
 import { LocalizeRouterModule } from '@oengus/ngx-translate-router';
 import { Marathon } from '../../../model/marathon';
 import { ElementModule } from '../../elements/elements.module';
@@ -16,7 +16,6 @@ import { TemporalServiceService } from '../../../services/termporal/temporal-ser
     imports: [
         CommonModule,
         RouterModule,
-        TranslatePipe,
         TranslateSlotsComponent,
         TranslateSlotDirective,
         LocalizeRouterModule,

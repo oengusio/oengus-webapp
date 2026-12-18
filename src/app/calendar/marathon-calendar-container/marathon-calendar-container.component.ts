@@ -36,6 +36,7 @@ export class MarathonCalendarContainerComponent implements OnInit {
   loading = true;
 
   tableView = localStorage.getItem('calendar_tableViewBool') !== 'false';
+  // tableView = false;
 
   ngOnInit(): void {
     this.route.params.subscribe(({ year, month }) => {

@@ -2,7 +2,8 @@
 
 :host {
   ::ng-deep {
-    .fc-col-header-cell-cushion {
+    .fc-col-header-cell-cushion,
+    [role="columnheader"] {
       color: $grey-light !important;
       text-decoration: none !important;
       cursor: text;
@@ -12,10 +13,20 @@
       }
     }
 
-    .fc-daygrid-day-number {
+    .fc-daygrid-day-number, [role="presentation"] {
       color: $grey-light !important;
       text-decoration: none !important;
       cursor: default;
+    }
+
+    [role="listitem"] {
+      cursor: pointer;
+
+      [role="button"] {
+        padding: 0.3em;
+        margin-left: 0.2em;
+        margin-right: 0.2em;
+      }
     }
   }
 }
