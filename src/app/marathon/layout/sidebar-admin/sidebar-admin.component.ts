@@ -1,8 +1,8 @@
 import { Component, HostBinding, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
-import { LocalizeRouterModule } from '@oengusio/ngx-translate-router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { LocalizeRouterModule } from '@oengus/ngx-translate-router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { Marathon } from '../../../../model/marathon';
 import { faCalendarCheck, faCheckSquare, faCogs, faDotCircle } from '@fortawesome/free-solid-svg-icons';
@@ -15,7 +15,7 @@ import { faCalendarCheck, faCheckSquare, faCogs, faDotCircle } from '@fortawesom
     imports: [
         CommonModule,
         RouterModule,
-        TranslateModule,
+        TranslatePipe,
         LocalizeRouterModule,
         FontAwesomeModule,
     ]

@@ -1,8 +1,8 @@
 import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
-import { LocalizeRouterModule } from '@oengusio/ngx-translate-router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { LocalizeRouterModule } from '@oengus/ngx-translate-router';
 import { TemporalServiceService } from '../../../../services/termporal/temporal-service.service';
 import { V2ScheduleLine } from '../../../../model/schedule-line';
 import { SimpleMdComponent } from '../../../components/simple-md/simple-md.component';
@@ -16,7 +16,7 @@ import { UserLinkComponent } from '../../../elements/user-link/user-link.compone
   imports: [
     CommonModule,
     RouterModule,
-    TranslateModule,
+    TranslatePipe,
     LocalizeRouterModule,
     SimpleMdComponent,
     UserLinkComponent,

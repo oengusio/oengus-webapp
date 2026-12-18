@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnDestroy, Output, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Game } from '../../../../model/game';
 import { Marathon } from '../../../../model/marathon';
 import { Category } from '../../../../model/category';
@@ -15,7 +15,7 @@ import { SubmissionCategoryComponent } from '../submission-category/submission-c
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CommonModule,
-        TranslateModule,
+        TranslatePipe,
         OengusCommonModule,
         SimpleMdComponent,
         SubmissionCategoryComponent,

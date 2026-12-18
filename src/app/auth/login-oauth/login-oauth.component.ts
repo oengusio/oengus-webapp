@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { LoadingBarService } from '../../../services/loading-bar.service';
 import { AuthService } from '../../../services/auth.service';
 import { firstValueFrom } from 'rxjs';
@@ -16,7 +16,7 @@ import { UserService } from '../../../services/user.service';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CommonModule,
-        TranslateModule,
+        TranslatePipe,
     ]
 })
 export class LoginOauthComponent implements OnInit {

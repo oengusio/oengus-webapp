@@ -12,6 +12,10 @@ const angular = require('angular-eslint');
 // Export our config array, which is composed together thanks to the typed utility function from typescript-eslint
 module.exports = tseslint.config(
   {
+    // Never lint build output
+    ignores: ['dist/**'],
+  },
+  {
     // Everything in this config object targets our TypeScript files (Components, Directives, Pipes etc)
     files: ['**/*.ts'],
     extends: [

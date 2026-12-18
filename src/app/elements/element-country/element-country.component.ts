@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import countriesImport from '../../../assets/countries.json';
 
 @Component({
@@ -15,7 +15,7 @@ import countriesImport from '../../../assets/countries.json';
     imports: [
         CommonModule,
         FormsModule,
-        TranslateModule,
+        TranslatePipe,
     ]
 })
 export class ElementCountryComponent {

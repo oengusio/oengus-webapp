@@ -2,6 +2,7 @@ import { Component, Input, OnChanges, OnInit, SimpleChanges, ViewChild, inject, 
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { Marathon } from '../../../model/marathon';
+import themePlugin from '@fullcalendar/angular/themes/classic';
 import dayGridPlugin from '@fullcalendar/angular/daygrid';
 import { FullCalendarComponent, FullCalendarModule } from '@fullcalendar/angular';
 import { CalendarOptions, EventClickInfo } from 'fullcalendar';
@@ -11,7 +12,7 @@ import { LocaleService } from '../../../services/locale.service';
     selector: 'app-calendar-view-schedule',
     templateUrl: './calendar-view-schedule.component.html',
     styleUrl: './calendar-view-schedule.component.scss',
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FullCalendarModule,
@@ -30,7 +31,7 @@ export class CalendarViewScheduleComponent implements OnInit, OnChanges {
 
   public calendarOptions: CalendarOptions = {
     initialView: 'dayGridMonth',
-    plugins: [dayGridPlugin],
+    plugins: [themePlugin, dayGridPlugin],
     locale: localStorage.getItem('language') ?? '',
     firstDay: 1,
     now: new Date(),
@@ -39,6 +40,7 @@ export class CalendarViewScheduleComponent implements OnInit, OnChanges {
       center: '',
       right: '',
     },
+    colorScheme: 'dark',
     navLinks: false,
     events: this.events,
     eventClick: this.goToEvent.bind(this),

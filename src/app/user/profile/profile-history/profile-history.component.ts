@@ -1,8 +1,8 @@
 import { Component, Input, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
-import { LocalizeRouterModule } from '@oengusio/ngx-translate-router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { LocalizeRouterModule } from '@oengus/ngx-translate-router';
 import { UserProfile } from '../../../../model/user-profile';
 import { ActivatedRoute, Params } from '@angular/router';
 import { HistoryMarathon, SavedGame, UserProfileHistory } from '../../../../model/user-profile-history';
@@ -20,7 +20,7 @@ import { LoadingIndicatorComponent } from '../../../elements/loading-indicator/l
     imports: [
         CommonModule,
         RouterModule,
-        TranslateModule,
+        TranslatePipe,
         LocalizeRouterModule,
         SubmissionComponent,
         ModeratedComponent,

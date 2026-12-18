@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { InitMFADto } from '../../../../model/auth';
 import { AuthService } from '../../../../services/auth.service';
@@ -14,7 +14,7 @@ import { AuthService } from '../../../../services/auth.service';
     imports: [
         CommonModule,
         FormsModule,
-        TranslateModule,
+        TranslatePipe,
         FontAwesomeModule,
     ]
 })

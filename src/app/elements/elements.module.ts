@@ -11,7 +11,6 @@ import { ElementTableExpandButtonComponent } from './element-table-expand-button
 import { ElementTableDetailComponent } from './element-table-detail/element-table-detail.component';
 import { ElementTemporalDistanceComponent } from './temporal/element-temporal-distance/element-temporal-distance.component';
 import { ElementConsoleComponent } from './element-console/element-console.component';
-import { TranslateModule } from '@ngx-translate/core';
 import { MarathonLocationComponent } from './marathon-location/marathon-location.component';
 import { ElementTwitchPlayerComponent } from './element-twitch-player/element-twitch-player.component';
 import { UserLinkComponent } from './user-link/user-link.component';
@@ -19,7 +18,7 @@ import { ElementTemporalRangeComponent } from './temporal/element-temporal-range
 import { ElementRangeComponent } from './element-range/element-range.component';
 import { RouterModule } from '@angular/router';
 import { LoadingIndicatorComponent } from './loading-indicator/loading-indicator.component';
-import { LocalizeRouterModule } from '@oengusio/ngx-translate-router';
+import { LocalizeRouterModule } from '@oengus/ngx-translate-router';
 import { ElementShareMastodonComponent } from './element-share-mastodon/element-share-mastodon.component';
 import { ElementPronounsComponent } from './element-pronouns/element-pronouns.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -28,7 +27,6 @@ import { ElementCountryComponent } from './element-country/element-country.compo
 import { ElementConnectionsComponent } from './element-connections/element-connections.component';
 import { ConnectionSettingsComponent } from './element-connections/connection-settings/connection-settings.component';
 import { ElementPasswordInputComponent } from './element-password-input/element-password-input.component';
-import { ElementI18nComponent } from './element-i18n/element-i18n.component';
 
 @NgModule({
   declarations: [
@@ -52,7 +50,6 @@ import { ElementI18nComponent } from './element-i18n/element-i18n.component';
     ElementTemporalDistanceComponent,
     ElementTemporalRangeComponent,
     ElementPasswordInputComponent,
-    ElementI18nComponent,
     ElementLanguagesComponent,
     ElementCountryComponent,
     ElementTwitchPlayerComponent,
@@ -62,7 +59,6 @@ import { ElementI18nComponent } from './element-i18n/element-i18n.component';
   imports: [
     CommonModule,
     FontAwesomeModule,
-    TranslateModule,
     RouterModule,
     LocalizeRouterModule,
     FormsModule,
@@ -85,7 +81,6 @@ import { ElementI18nComponent } from './element-i18n/element-i18n.component';
     ElementTemporalDistanceComponent,
     ElementTemporalRangeComponent,
     ElementPasswordInputComponent,
-    ElementI18nComponent,
     ElementLanguagesComponent,
     ElementCountryComponent,
     ElementTwitchPlayerComponent,

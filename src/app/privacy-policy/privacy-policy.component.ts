@@ -1,7 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
-import { ElementModule } from '../elements/elements.module';
+import { TranslatePipe, TranslateSlotDirective, TranslateSlotsComponent } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-privacy-policy',
@@ -10,8 +9,9 @@ import { ElementModule } from '../elements/elements.module';
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
-    TranslateModule,
-    ElementModule,
+    TranslatePipe,
+    TranslateSlotsComponent,
+    TranslateSlotDirective,
   ]
 })
 export class PrivacyPolicyComponent {

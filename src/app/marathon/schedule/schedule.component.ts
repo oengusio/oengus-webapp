@@ -1,7 +1,7 @@
 import { Component, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { V2Schedule } from '../../../model/schedule';
 import { MarathonService } from '../../../services/marathon.service';
 import { V2ScheduleLine } from '../../../model/schedule-line';
@@ -19,7 +19,7 @@ import { TemporalServiceService } from '../../../services/termporal/temporal-ser
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
-    TranslateModule,
+    TranslatePipe,
     MarathonScheduleShareComponent,
     MarathonScheduleExportComponent,
     MarathonScheduleCurrentComponent,

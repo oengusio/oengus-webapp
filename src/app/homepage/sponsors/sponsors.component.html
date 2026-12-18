@@ -6,9 +6,11 @@
     {{ 'homepage.sponsors.patreon.nobody' | translate }}
   </h4>
   <p>
-    <app-element-i18n key="homepage.sponsors.patreon.but_patreon" elementKey="patrons">
-      <a href="https://www.patreon.com/oengusio" target="_blank">{{ 'homepage.sponsors.patreon.patrons' | translate }}</a>
-    </app-element-i18n>
+    <span translateSlots="homepage.sponsors.patreon.but_patreon">
+      <ng-template translateSlot="patrons">
+        <a href="https://www.patreon.com/oengusio" target="_blank">{{ 'homepage.sponsors.patreon.patrons' | translate }}</a>
+      </ng-template>
+    </span>
     <br>
     {{ 'homepage.sponsors.patreon.see_footer' | translate }}
   </p>

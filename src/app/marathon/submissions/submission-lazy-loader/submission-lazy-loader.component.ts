@@ -1,6 +1,6 @@
 import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AsyncPipe } from '@angular/common';
 import { Submission } from '../../../../model/submission';
 import { BehaviorSubject, Subject } from 'rxjs';
@@ -19,7 +19,7 @@ import { LoadingIndicatorComponent } from '../../../elements/loading-indicator/l
     imports: [
         CommonModule,
         AsyncPipe,
-        TranslateModule,
+        TranslatePipe,
         UserLinkComponent,
         OengusCommonModule,
         SubmissionGameComponent,

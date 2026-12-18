@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { V2Schedule } from '../../../../model/schedule';
 import { faShare } from '@fortawesome/free-solid-svg-icons';
@@ -14,7 +14,7 @@ import { NotificationService } from '../../../../services/notification.service';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CommonModule,
-        TranslateModule,
+        TranslatePipe,
         FontAwesomeModule,
     ]
 })

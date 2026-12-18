@@ -9,9 +9,11 @@
 
     <section class="modal-card-body">
       <p>
-        <app-element-i18n key="marathon.submit.import.description" elementKey="ctrlKey">
-          <kbd class="tag is-info">{{ 'marathon.submit.import.ctrlKey' | translate }}</kbd>
-        </app-element-i18n>
+        <span translateSlots="marathon.submit.import.description">
+          <ng-template translateSlot="ctrlKey">
+            <kbd class="tag is-info">{{ 'marathon.submit.import.ctrlKey' | translate }}</kbd>
+          </ng-template>
+        </span>
       </p>
 
       <p>{{ 'marathon.submit.import.settingsHint' | translate }}</p>

@@ -1,7 +1,7 @@
 import { Component, EventEmitter, inject, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faBars, faPlus, faTimes } from '@fortawesome/free-solid-svg-icons';
@@ -20,7 +20,7 @@ import { NwbSwitchComponent } from '../../../components/wizi/switch/switch.compo
   imports: [
     CommonModule,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
     DragDropModule,
     FontAwesomeModule,
     DirectivesModule,

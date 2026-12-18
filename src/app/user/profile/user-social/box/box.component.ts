@@ -1,6 +1,6 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { ConnectionMeta, connectionMetas, SocialAccount } from '../../../../../model/social-account';
 
@@ -11,7 +11,7 @@ import { ConnectionMeta, connectionMetas, SocialAccount } from '../../../../../m
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CommonModule,
-        TranslateModule,
+        TranslatePipe,
         FontAwesomeModule,
     ]
 })

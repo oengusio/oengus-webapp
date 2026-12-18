@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ScheduleService } from '../../../../../services/schedule.service';
 import { MarathonService } from '../../../../../services/marathon.service';
 import { ScheduleInfo } from '../../../../../model/schedule';
@@ -16,7 +16,7 @@ import { MarkdownPipe } from '../../../../pipes/markdown.pipe';
     imports: [
         CommonModule,
         FormsModule,
-        TranslateModule,
+        TranslatePipe,
         MarkdownPipe,
     ]
 })

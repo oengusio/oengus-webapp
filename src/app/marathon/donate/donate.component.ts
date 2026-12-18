@@ -2,7 +2,7 @@
 import { Component, NgZone, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { RouterModule } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { Donation } from '../../../model/donation';
@@ -29,7 +29,7 @@ import { NwbSwitchComponent } from '../../components/wizi/switch/switch.componen
   imports: [
     CommonModule,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
     RouterModule,
     FontAwesomeModule,
     MonetaryAmountComponent,

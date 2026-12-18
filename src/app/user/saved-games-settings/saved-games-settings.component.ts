@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { SavedGame } from '../../../model/user-profile-history';
 import { UserService } from '../../../services/user.service';
@@ -22,7 +22,7 @@ import { MarkdownPipe } from '../../pipes/markdown.pipe';
   imports: [
     CommonModule,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
     FontAwesomeModule,
     GameEditorComponent,
     CategoryEditorComponent,

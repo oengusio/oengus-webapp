@@ -1,7 +1,7 @@
 import { Component, EventEmitter, inject, Input, Output, ChangeDetectionStrategy, ChangeDetectorRef, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { LineRunner, V2ScheduleLine } from '../../../../../model/schedule-line';
@@ -32,7 +32,7 @@ import { IdType } from 'vis-timeline/esnext';
     imports: [
         CommonModule,
         FormsModule,
-        TranslateModule,
+        TranslatePipe,
         FontAwesomeModule,
         DragDropModule,
         ElementTableCellComponent,

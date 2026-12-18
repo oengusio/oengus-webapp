@@ -1,6 +1,6 @@
 import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ScheduleService } from '../../../../services/schedule.service';
 import { MarathonService } from '../../../../services/marathon.service';
 import { downloadBlob } from '../../../../utils/helpers';
@@ -14,7 +14,7 @@ import { ElementDropdownComponent } from '../../../elements/element-dropdown/ele
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CommonModule,
-        TranslateModule,
+        TranslatePipe,
         ElementDropdownComponent,
     ]
 })

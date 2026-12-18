@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe, TranslateSlotDirective, TranslateSlotsComponent } from '@ngx-translate/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { ActivatedRoute } from '@angular/router';
 import { ScheduleInfo } from '../../../../model/schedule';
@@ -23,7 +23,6 @@ import { ClonePopupComponent } from './clone-popup/clone-popup.component';
 import {
   MarathonScheduleExportComponent,
 } from '../../schedule/marathon-schedule-export/marathon-schedule-export.component';
-import { ElementI18nComponent } from '../../../elements/element-i18n/element-i18n.component';
 import { DirectivesModule } from '../../../directives/directives.module';
 import { LoadingIndicatorComponent } from '../../../elements/loading-indicator/loading-indicator.component';
 import { TemporalServiceService } from '../../../../services/termporal/temporal-service.service';
@@ -41,14 +40,15 @@ const AVAILABILITY_SORT_KEY = 'id';
   imports: [
     CommonModule,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
     FontAwesomeModule,
     ScheduleTableOldElementComponent,
     WarningModalComponent,
     SubmissionsTableComponent,
     ClonePopupComponent,
     MarathonScheduleExportComponent,
-    ElementI18nComponent,
+    TranslateSlotsComponent,
+    TranslateSlotDirective,
     DirectivesModule,
     LoadingIndicatorComponent,
     NwbSwitchComponent,

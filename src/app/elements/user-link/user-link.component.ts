@@ -1,7 +1,7 @@
 import { Component, Input, ChangeDetectionStrategy, booleanAttribute } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { LocalizeRouterModule } from '@oengusio/ngx-translate-router';
+import { LocalizeRouterModule } from '@oengus/ngx-translate-router';
 import { BasicUserInfo } from '../../../model/user';
 import { environment } from '../../../environments/environment';
 import { LineRunner } from '../../../model/schedule-line';

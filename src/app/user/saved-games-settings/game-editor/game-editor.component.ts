@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { SavedGame } from '../../../../model/user-profile-history';
 import gameConsoles from '../../../../assets/consoles.json';
@@ -14,7 +14,7 @@ import { faFloppyDisk, faPencil, faCancel } from '@fortawesome/free-solid-svg-ic
   imports: [
     CommonModule,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
     FontAwesomeModule,
   ],
   templateUrl: './game-editor.component.html',

@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { V2ScheduleLine } from '../../../../../../model/schedule-line';
 import { faCalendarTimes, faCalendarWeek, faChevronRight } from '@fortawesome/free-solid-svg-icons';
@@ -9,7 +9,7 @@ import { ElementTableRowComponent } from '../../../../../elements/element-table-
 import { ElementTableCellComponent } from '../../../../../elements/element-table-cell/element-table-cell.component';
 import { ElementTemporalDurationComponent } from '../../../../../elements/temporal/element-temporal-duration/element-temporal-duration.component';
 import { RouterModule } from '@angular/router';
-import { LocalizeRouterModule } from '@oengusio/ngx-translate-router';
+import { LocalizeRouterModule } from '@oengus/ngx-translate-router';
 import { IdType } from 'vis-timeline/esnext';
 
 @Component({
@@ -19,7 +19,7 @@ import { IdType } from 'vis-timeline/esnext';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CommonModule,
-        TranslateModule,
+        TranslatePipe,
         FontAwesomeModule,
         ElementTableRowComponent,
         ElementTableCellComponent,

@@ -1,7 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
-import { ElementModule } from '../../../elements/elements.module';
+import { TranslatePipe, TranslateSlotDirective, TranslateSlotsComponent } from '@ngx-translate/core';
 import { ComponentsModule } from '../../../components/components.module';
 
 @Component({
@@ -11,8 +10,9 @@ import { ComponentsModule } from '../../../components/components.module';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CommonModule,
-        TranslateModule,
-        ElementModule,
+        TranslatePipe,
+        TranslateSlotsComponent,
+        TranslateSlotDirective,
         ComponentsModule,
     ]
 })

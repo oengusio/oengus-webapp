@@ -1,8 +1,8 @@
 import { Component, HostBinding, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
-import { LocalizeRouterModule } from '@oengusio/ngx-translate-router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { LocalizeRouterModule } from '@oengus/ngx-translate-router';
 import { Marathon } from '../../../../model/marathon';
 import { BasicUserInfo } from '../../../../model/user';
 import { UserLinkComponent } from '../../../elements/user-link/user-link.component';
@@ -15,7 +15,7 @@ import { UserLinkComponent } from '../../../elements/user-link/user-link.compone
     imports: [
         CommonModule,
         RouterModule,
-        TranslateModule,
+        TranslatePipe,
         LocalizeRouterModule,
         UserLinkComponent,
     ]

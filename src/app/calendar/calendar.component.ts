@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { MarathonCalendarContainerComponent } from './marathon-calendar-container/marathon-calendar-container.component';
 
 @Component({
@@ -10,7 +10,7 @@ import { MarathonCalendarContainerComponent } from './marathon-calendar-containe
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CommonModule,
-        TranslateModule,
+        TranslatePipe,
         MarathonCalendarContainerComponent,
     ]
 })
