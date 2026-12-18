@@ -46,7 +46,7 @@ export class SignUpComponent {
   iconEye = faEye;
   iconEyeSlash = faEyeSlash;
 
-  showNextStep = true;
+  showNextStep = false;
 
   loading = false;
   passwordHidden = true;
