@@ -43,6 +43,10 @@ export class MarathonService extends BaseService {
     this._marathon = value;
   }
 
+  get marathonLoaded(): boolean {
+    return this.marathon && this.marathon.id !== '';
+  }
+
   get mastodonUrl(): string {
     if (!this.marathon.mastodon) {
       return '';

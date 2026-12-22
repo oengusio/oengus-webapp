@@ -28,7 +28,7 @@ export class MarathonHeaderComponent {
   @Output() toggleSidebar = new EventEmitter<boolean>();
 
   get marathonName(): string {
-    if (this.marathonService.marathon) {
+    if (this.marathonService.marathonLoaded) {
       return this.marathonService.marathon.name;
     }
 

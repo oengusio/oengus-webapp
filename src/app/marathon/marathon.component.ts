@@ -31,7 +31,7 @@ export class MarathonComponent implements OnInit {
   public collapsed = false;
 
   constructor() {
-    if (!this.marathonService.marathon || this.marathonService.marathon.id !== this.route.snapshot.data.marathon.id) {
+    if (!this.marathonService.marathonLoaded || this.marathonService.marathon.id !== this.route.snapshot.data.marathon.id) {
       // @ts-expect-error meh.
       delete this.marathonService.marathon;
       this.marathonService.marathon = {...this.route.snapshot.data.marathon};

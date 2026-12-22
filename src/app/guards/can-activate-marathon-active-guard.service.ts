@@ -12,7 +12,7 @@ export class CanActivateMarathonActiveGuard {
 
 
   canActivate(route: ActivatedRouteSnapshot): MaybeAsync<GuardResult> {
-    if (!this.marathonService.marathon) {
+    if (!this.marathonService.marathonLoaded) {
       const findObservable = this.marathonService.find(route.parent?.paramMap.get('id') ?? '')
         .pipe(
           map((marathon) => {

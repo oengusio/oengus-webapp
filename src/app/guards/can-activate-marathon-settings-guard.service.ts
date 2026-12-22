@@ -22,7 +22,7 @@ export class CanActivateMarathonSettingsGuard  {
     }
 
     // This gets called before the marathon resolver, so we never have a marathon
-    if (!this.userService.user || !this.marathonService.marathon) {
+    if (!this.userService.user || !this.marathonService.marathonLoaded) {
       const checkObservable = forkJoin([
         this.userService.getMe(),
         this.marathonService.find(marathonId),
