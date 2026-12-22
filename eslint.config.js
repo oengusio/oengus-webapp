@@ -13,7 +13,7 @@ const angular = require('angular-eslint');
 module.exports = tseslint.config(
   {
     // Never lint build output
-    ignores: ['dist/**'],
+    ignores: ['dist/**', 'assets/**'],
   },
   {
     // Everything in this config object targets our TypeScript files (Components, Directives, Pipes etc)

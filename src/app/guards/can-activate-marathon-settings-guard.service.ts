@@ -14,13 +14,18 @@ export class CanActivateMarathonSettingsGuard  {
   private userService = inject(UserService);
   private marathonService = inject(MarathonService);
 
-
   canActivate(route: ActivatedRouteSnapshot): MaybeAsync<GuardResult> {
+    const marathonId = route.parent?.paramMap.get('id');
+
+    if (!marathonId) {
+      return false;
+    }
+
     // This gets called before the marathon resolver, so we never have a marathon
     if (!this.userService.user || !this.marathonService.marathon) {
       const checkObservable = forkJoin([
         this.userService.getMe(),
-        this.marathonService.find(route.parent?.paramMap.get('id') ?? ''),
+        this.marathonService.find(marathonId),
       ])
         .pipe(
           map(([user, marathon]) => this.condition(user, marathon)),

@@ -80,10 +80,8 @@ export class EditComponent implements OnInit, OnDestroy {
   submissionsLoaded = false;
   showAllCustomData = false;
 
-  // @ts-expect-error meh.
-  private timeline: Timeline;
-  // @ts-expect-error meh.
-  private timebar: IdType;
+  private timeline: Timeline | undefined;
+  private timebar: IdType | undefined;
   public availabilitiesGroups: DataSetDataGroup;
   public availabilitiesItems: DataSetDataItem;
   public availabilitiesSelected: IdType[] = [];
@@ -136,7 +134,7 @@ export class EditComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.timeline.destroy();
+    this.timeline?.destroy();
   }
 
   async initTimeline() {
@@ -382,7 +380,7 @@ export class EditComponent implements OnInit, OnDestroy {
     });
     this.availabilitiesSelected = [];
     this.availabilitiesSelectedItems = this.availabilitiesSelectedItems.filter(el => !toRemove.includes(el));
-    this.timeline.setSelection(this.availabilitiesSelectedItems);
+    this.timeline?.setSelection(this.availabilitiesSelectedItems);
   }
 
   triggerSelectedAvailability(inp: { username: string, on: boolean }) {
@@ -403,7 +401,7 @@ export class EditComponent implements OnInit, OnDestroy {
         }),
       ]),
     ];
-    this.timeline.setSelection(this.availabilitiesSelectedItems);
+    this.timeline?.setSelection(this.availabilitiesSelectedItems);
   }
 
   unselectAvailabilities(username: string) {
@@ -412,7 +410,7 @@ export class EditComponent implements OnInit, OnDestroy {
       filter: (item) => item.group === username,
     });
     this.availabilitiesSelectedItems = this.availabilitiesSelectedItems.filter(el => !toRemove.includes(el));
-    this.timeline.setSelection(this.availabilitiesSelectedItems);
+    this.timeline?.setSelection(this.availabilitiesSelectedItems);
   }
 
   addCustomLine(isSetup: boolean): void {
@@ -463,11 +461,19 @@ export class EditComponent implements OnInit, OnDestroy {
     const lastElement = this.lines[this.lines.length - 1];
 
     if (this.timeline) {
-      this.timeline.setCustomTime(
-        lastElement.date
+      const scheduleEndDate = lastElement.date
           .add(Temporal.Duration.from(lastElement.estimate))
           .add(Temporal.Duration.from(lastElement.setupTime))
-          .epochMilliseconds,
+          .epochMilliseconds;
+      const marathonEnd = this.marathonService.marathon.endDate.add(Temporal.Duration.from({hours: 1})).epochMilliseconds;
+      const meMeBigBoy = Math.max(scheduleEndDate, marathonEnd);
+
+      this.timeline.setOptions({
+        max: meMeBigBoy,
+      });
+
+      this.timeline.setCustomTime(
+        scheduleEndDate,
         this.timebar,
       );
     }

@@ -50,9 +50,9 @@ import { OverviewComponent } from './schedule-management/overview/overview.compo
 import { ScheduleOverviewResolver } from '../resolvers/schedule-overview-resolver';
 import { CreateComponent } from './schedule-management/create/create.component';
 import { EditComponent as ScheduleManagementEditComponent } from './schedule-management/edit/edit.component';
-import { ScheduleByIdResolver } from '../resolvers/schedule-by-id-resolver';
+import { scheduleByIdResolver } from '../resolvers/schedule-by-id-resolver';
 import { WarningModalComponent } from './schedule-management/warning-modal/warning-modal.component';
-import { ScheduleBySlugResolver } from '../resolvers/schedule-by-slug-resolver';
+import { scheduleBySlugResolver } from '../resolvers/schedule-by-slug-resolver';
 import { SubmissionsTableComponent } from './schedule-management/edit/submissions-table/submissions-table.component';
 import { ScheduleTableComponent } from './schedule-management/edit/schedule-table/schedule-table.component';
 import { SetupBlockEditorComponent } from './schedule-management/edit/schedule-table/setup-block-editor/setup-block-editor.component';
@@ -147,7 +147,7 @@ const marathonRoutes: Routes = [
         path: 'schedule/:slug',
         component: ScheduleComponent,
         resolve: {
-          schedule: ScheduleBySlugResolver,
+          schedule: scheduleBySlugResolver,
         },
       },
       {
@@ -184,7 +184,7 @@ const marathonRoutes: Routes = [
         path: 'schedule-management/:scheduleId',
         component: ScheduleManagementEditComponent,
         resolve: {
-          scheduleInfo: ScheduleByIdResolver,
+          scheduleInfo: scheduleByIdResolver,
         },
         data: {
           withCustomData: true,
@@ -325,8 +325,6 @@ const marathonRoutes: Routes = [
     CanActivateMarathonDonationsGuard,
     MarathonResolver,
     SubmissionResolver,
-    ScheduleBySlugResolver,
-    ScheduleByIdResolver,
     SelectionResolver,
     IncentivesResolver,
     AvailabilitiesResolver,
