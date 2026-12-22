@@ -80,10 +80,16 @@ export class SignUpComponent {
     } catch (e: any) {
       this.triggerValidationToaster();
 
-      const errors: { field: string; defaultMessage: string }[] = e.error.errors ?? [];
+      const errors: { field: string; defaultMessage: string, code: string }[] = e.error.errors ?? [];
 
-      errors.forEach(({field, defaultMessage}) => {
+      errors.forEach(({field, defaultMessage, code}) => {
         this.errors[field] = defaultMessage;
+
+        // Time for hacks :D
+        if (!defaultMessage && code === 'ValidPassword') {
+          // TODO: translate (some day in the future)
+          this.errors[field] = 'Password does not meet requirements.';
+        }
       });
 
       if (e.error.status === 'USERNAME_TAKEN') {
