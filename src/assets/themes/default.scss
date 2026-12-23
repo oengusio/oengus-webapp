@@ -1,22 +1,18 @@
 @use 'sass:color' as color;
 @use "vis-timeline/dist/vis-timeline-graph2d.min.css";
 
-@import 'bulmaswatch/solar/variables';
-
-$white: white;
+@use 'bulmaswatch/solar/variables' as *;
+@forward 'bulmaswatch/solar/variables';
+@use './colors' as *;
+@use './elements';
+// Import global wizi styles
+@use '../../app/components/wizi/alert/alert.component';
 
 // Improve text contrast for accessibility
 $-lightness-change: 36%;
 $text: color.scale($text, $lightness: $-lightness-change);
 $title-color: color.scale($title-color, $lightness: $-lightness-change);
 $subtitle-color: $title-color;
-$code: #ffc8e2;
-
-$discordBlurple: #5865F2;
-$twitchPurple: #9146FF;
-$googleWhite: #000000;
-
-$input-placeholder-color: #9d8484;
 //$input-background-color: $white;
 
 //$table-colors
@@ -31,7 +27,6 @@ $bulmaswatch-import-font: false;
 @import 'bulma/bulma';
 @import 'bulmaswatch/solar/overrides';
 @import '@duncte123/bulma-tagsinput/src/sass/index';
-@import './elements';
 
 @import '@fullcalendar/angular/skeleton.css';
 @import '@fullcalendar/angular/themes/classic/theme.css';
@@ -77,9 +72,6 @@ $bulmaswatch-import-font: false;
 // Manually copied in the file, it was not exported
 @import "./assets/themes/ng-pick-datetime-picker.min.css";
 @import "flag-icon-css/css/flag-icons.min.css";
-
-// Import global wizi styles
-@import '../../app/components/wizi/alert/alert.component';
 
 
 // set the colours from the dark mode ourselves

@@ -1,20 +1,21 @@
 @use 'sass:color' as color;
+@use './colors' as colors;
 
 .button.is-twitch {
   color: white;
   border-color: white;
-  background-color: $twitchPurple;
+  background-color: colors.$twitchPurple;
 
   &:hover {
-    background-color: color.scale($twitchPurple, $saturation: -40%);
+    background-color: color.scale(colors.$twitchPurple, $saturation: -40%);
   }
 }
 .button.is-discord {
   color: white;
   border-color: white;
-  background-color: $discordBlurple;
+  background-color: colors.$discordBlurple;
 
   &:hover {
-    background-color: color.scale($discordBlurple, $saturation: -40%);
+    background-color: color.scale(colors.$discordBlurple, $saturation: -40%);
   }
 }

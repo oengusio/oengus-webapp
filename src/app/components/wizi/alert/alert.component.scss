@@ -1,8 +1,12 @@
+@use 'bulmaswatch/solar/variables' as *;
+@use '../../../../assets/themes/colors' as colors;
+
+
 .nwb-alert {
   .alert {
     z-index: 999999;
     position: fixed;
-    color: $white;
+    color: colors.$white;
     background-color: $primary;
     border: 1px solid transparent;
     border-radius: 3px;
@@ -72,29 +76,29 @@
     background-color: $primary;
 
     &.is-inverted {
-      background-color: $white;
+      background-color: colors.$white;
       border: 1px solid $primary;
       color: $primary;
     }
   }
 
   .alert.is-success {
-    background-color: $success;
+    background-color: colors.$success;
 
     &.is-inverted {
-      background-color: $white;
+      background-color: colors.$white;
       border: 1px solid $primary;
       color: $primary;
     }
   }
 
   .alert.is-danger {
-    background-color: $danger;
+    background-color: colors.$danger;
 
     &.is-inverted {
-      background-color: $white;
-      border: 1px solid $danger;
-      color: $danger;
+      background-color: colors.$white;
+      border: 1px solid colors.$danger;
+      color: colors.$danger;
     }
   }
 
@@ -113,7 +117,7 @@
     background-color: $info;
 
     &.is-inverted {
-      background-color: $white;
+      background-color: colors.$white;
       border: 1px solid $info;
       color: $info;
     }
@@ -123,7 +127,7 @@
     background-color: $dark;
 
     &.is-inverted {
-      background-color: $white;
+      background-color: colors.$white;
       border: 1px solid $dark;
       color: $dark;
     }
@@ -133,7 +137,7 @@
     background-color: $link;
 
     &.is-inverted {
-      background-color: $white;
+      background-color: colors.$white;
       border: 1px solid $link;
       color: $link;
     }
