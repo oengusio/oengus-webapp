@@ -1,12 +1,12 @@
 // @ts-check
 
 // Allows us to use the typed utility for our config
-const tseslint = require('typescript-eslint');
+import tseslint from 'typescript-eslint';
 
 // Require our workspace root level config and extend from it
-const rootConfig = require('../eslint.config.js');
+import rootConfig from '../eslint.config.mjs';
 
-module.exports = tseslint.config(
+export default tseslint.config(
   // Apply the root config first
   ...rootConfig,
   {
