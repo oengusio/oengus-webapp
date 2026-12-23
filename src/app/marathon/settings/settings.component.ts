@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -43,6 +43,8 @@ export class SettingsComponent implements OnInit {
   private translateService = inject(TranslateService);
   private toastr = inject(NotificationService);
 
+  private discordComp = viewChild<DiscordSettingsComponent>('discordSettings');
+
 
   private marathonId = '';
   // @ts-expect-error meh.
@@ -51,7 +53,8 @@ export class SettingsComponent implements OnInit {
   public moderators: UserProfile[] = [];
   public loading = false;
 
-  public active = 'general';
+  // TODO: RESET TO general
+  public active = 'discord';
 
   public deleteConfirm = false;
   public updateStartTime = false;
@@ -107,6 +110,8 @@ export class SettingsComponent implements OnInit {
     this.questions = this.questions.concat(this.donationsQuestions);
 
     try {
+      await this.discordComp()?.loadDiscordSettings();
+
       const updatedSettings = await firstValueFrom(this.marathonService.updateSettings(this.settings));
       await firstValueFrom(this.marathonService.updateQuestions(this.marathonId, this.questions));
 

@@ -28,14 +28,12 @@ import { NwbSwitchComponent } from '../../../components/wizi/switch/switch.compo
   ],
 })
 export class SubmissionSettingsComponent {
-  marathonService = inject(MarathonService);
+  protected marathonService = inject(MarathonService);
 
   // @ts-expect-error meh.
   @Input() public settings: MarathonSettings;
-  // @ts-expect-error meh.
-  @Input() public submissionsQuestions: Question[];
-  // @ts-expect-error meh.
-  @Input() public disabled: boolean;
+  @Input() public submissionsQuestions: Question[] = [];
+  @Input() public disabled = true;
 
   @Output() public stateUpdate = new EventEmitter<boolean>();
   @Output() public questionTypeChange = new EventEmitter<{ questionType: 'SUBMISSION', i: number, fieldType: string }>();
@@ -55,27 +53,26 @@ export class SubmissionSettingsComponent {
   public loadingDiscordCheck = false;
 
   checkDiscordStatus() {
-    if (!this.settings.discordRequired) {
-      this.settings.discordGuildId = null;
-      this.settings.discordGuildName = null;
-      return;
-    }
+    // if (!this.settings.discordRequired) {
+    //   this.settings.discordGuildId = null;
+    //   this.settings.discordGuildName = null;
+    //   return;
+    // }
 
-    if (this.settings.discord) {
-      this.loadingDiscordCheck = true;
-      this.marathonService.fetchDiscordInfo(this.settings)
-        .subscribe(({ id, name }) => {
-          this.settings.discordGuildId = id;
-          this.settings.discordGuildName = name;
-        })
-        .add(() => {
-          this.loadingDiscordCheck = false;
-        });
-    }
+    // if (this.settings.discord) {
+    //   this.loadingDiscordCheck = true;
+    //   this.marathonService.fetchDiscordInfo(this.settings)
+    //     .subscribe(({ id, name }) => {
+    //       this.settings.discordGuildId = id;
+    //       this.settings.discordGuildName = name;
+    //     })
+    //     .add(() => {
+    //       this.loadingDiscordCheck = false;
+    //     });
+    // }
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  onSubmitsOpenChanged(event: any): void {
+  onSubmitsOpenChanged(event: Event): void {
     const now = Temporal.Now.instant();
     const closeDate = this.settings.submissionsEndDate?.toInstant();
 

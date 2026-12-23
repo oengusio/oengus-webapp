@@ -1,1 +1,134 @@
-<p>discord-settings works!</p>
+<fieldset>
+  <div class="columns">
+    <div class="column">
+      <label class="label" for="discord">{{ 'platform.DISCORD' | translate }}</label>
+      <div class="field has-addons">
+        <div class="control">
+          <a class="button is-static">
+            https://discord.gg/
+          </a>
+        </div>
+        <div class="control">
+          <input class="input"
+            id="discord"
+            [ngClass]="{'is-danger': discord.invalid}"
+            type="text"
+            [(ngModel)]="settings.discord"
+            name="discord"
+            pattern="^(\w)*$"
+            maxlength="20"
+            #discord="ngModel">
+          <p class="help is-pulled-right">{{settings.discord?.length}}/20</p>
+        </div>
+      </div>
+      @if (discord.invalid && discord.errors) {
+        <div>
+          @if (discord.errors.pattern) {
+            <p class="help is-danger"
+            >{{ 'marathon.settings.discord.error.pattern' | translate}}</p>
+          }
+        </div>
+      }
+
+      <div class="field">
+        @if (settings.discordGuildId) {
+          <p>{{ 'marathon.settings.discordRequirement.found.title' | translate }}</p>
+          <p [innerHTML]="'marathon.settings.discordRequirement.found.name' | translate: { guildName: settings.discordGuildName }"></p>
+          <p [innerHTML]="'marathon.settings.discordRequirement.found.id' | translate: { guildId: settings.discordGuildId }"></p>
+        } @else {
+          <p>Please save after entering your discord invite in order to unlock more settings.</p>
+        }
+      </div>
+    </div>
+
+    <div class="column">
+      <div class="field">
+        <label for="discordPrivacy" class="label">{{ 'marathon.settings.discordPrivacy.label' | translate}}</label>
+        <div class="control">
+          <app-nwb-switch [(ngModel)]="settings.discordPrivate" id="discordPrivacy" name="discordPrivacy">
+            <span>{{ 'marathon.settings.discordPrivacy.private' | translate}}</span>
+          </app-nwb-switch>
+        </div>
+      </div>
+      <p class="help">{{ 'marathon.settings.discordPrivacy.help' | translate}}</p>
+    </div>
+  </div>
+
+  <div class="columns">
+    <div class="column">
+      <p>Bot events: what events should the bot notify you about?</p>
+    </div>
+  </div>
+
+  <fieldset [disabled]="discordInfoLoading" class="columns">
+    <div class="column is-half-desktop">
+      <div class="control discord-loader" [ngClass]="{'is-loading': discordInfoLoading}"></div>
+      <p>channel selctor button. Fields disabled until channels configured</p>
+
+      <button class="button" type="button" [disabled]="!settings.discordGuildId">Select channels</button>
+
+      <ul>
+        <li>[blue] Info channel: <em>#my-channel</em></li>
+        <li>[orange] Audit-log channel: <em>#my-audit-log</em></li>
+      </ul>
+    </div>
+
+    <div class="column is-half-desktop">
+
+      <div class="field">
+        <div class="control">
+          <app-nwb-switch extraClasses="is-info" id="discNotifNewSub" name="discNotifNewSub">
+            <span>New Submission</span>
+          </app-nwb-switch>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="control">
+          <app-nwb-switch extraClasses="is-warning" id="discNotifEditSub" name="discNotifEditSub">
+            <span>Edited Submission/Game/Category</span>
+          </app-nwb-switch>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="control">
+          <app-nwb-switch extraClasses="is-warning" id="discNotifDelSub" name="discNotifDelSub">
+            <span>Deleted Submission/Game/Category</span>
+          </app-nwb-switch>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="control">
+          <app-nwb-switch extraClasses="is-info" [(ngModel)]="settings.announceAcceptedSubmissions" name="announceAcceptedSubmissions" id="announceAcceptedSubmissions">
+            <span>{{ 'marathon.settings.webhook.announceAcceptedSubmissions.title' | translate}}</span>
+          </app-nwb-switch>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="control">
+          <app-nwb-switch [ngModel]="false" id="discNotifAvailUpdate" name="discNotifAvailUpdate" [disabled]="true">
+            <span>Edited Availability (not currently supported)</span>
+          </app-nwb-switch>
+        </div>
+      </div>
+
+    </div>
+  </fieldset>
+
+  <!--<div class="columns">
+    <div class="column is-half-desktop">
+      <div class="field">
+        <label for="announceAcceptedSubmissions" class="label">{{ 'marathon.settings.webhook.announceAcceptedSubmissions.title' | translate}}</label>
+        <div class="control is-flex">
+          <span class="disabledCb">{{ 'global.disabled' | translate}}</span>
+          <app-nwb-switch [(ngModel)]="settings.announceAcceptedSubmissions" name="announceAcceptedSubmissions" id="announceAcceptedSubmissions">
+            <span>{{ 'global.enabled' | translate}}</span>
+          </app-nwb-switch>
+        </div>
+      </div>
+    </div>
+  </div>-->
+</fieldset>

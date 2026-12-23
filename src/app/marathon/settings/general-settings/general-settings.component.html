@@ -193,6 +193,36 @@
     </div>
   </div>
   <div class="columns">
+    <!-- default setup time -->
+    <div class="column">
+      <div class="field">
+        <label for="defaultSetupTime" class="label">{{'marathon.settings.defaultSetupTime.label' | translate}}</label>
+        <input class="input"
+          type="text"
+          [(ngModel)]="settings.defaultSetupTimeHuman"
+          name="defaultSetupTime"
+          id="defaultSetupTime"
+          placeholder="HH:MM:SS"
+          [ngClass]="{'is-danger': defaultSetupTime.invalid}"
+          required
+          pattern="^(?:\d{1,3}):(?:[012345]\d):(?:[012345]\d)$"
+          #defaultSetupTime="ngModel">
+        @if (defaultSetupTime.invalid && defaultSetupTime.errors) {
+          <div>
+            @if (defaultSetupTime.errors.required) {
+              <p class="help is-danger">
+              {{'marathon.settings.defaultSetupTime.error.required' | translate}}</p>
+            }
+            @if (defaultSetupTime.errors.pattern) {
+              <p class="help is-danger">
+              {{'marathon.settings.defaultSetupTime.error.pattern' | translate}}</p>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+  <div class="columns">
     <div class="column is-one-quarter">
       <div class="field">
         <label for="isOnsite" class="label">{{ 'marathon.settings.type.label' | translate}}</label>
@@ -261,7 +291,8 @@
     }
   </div>
 </fieldset>
-<div class="field">
+<fieldset class="mt-5" [disabled]="disabled">
+  <div class="field">
   <label class="label" for="description">{{ 'marathon.settings.marathonDescription.label' | translate}}</label>
   <div class="control">
 
@@ -284,8 +315,9 @@
   </p>
   <!-- https://gist.github.com/duncte123/694b5d2ea1273fe468718a2b42dda130 -->
 </div>
+</fieldset>
 <!-- twitch/twitter/discord/youtube -->
-<fieldset [disabled]="disabled">
+<fieldset class="mt-5" [disabled]="disabled">
   <div class="columns">
     <div class="column">
       <label for="twitch" class="label">{{ 'platform.TWITCH' | translate }}</label>
@@ -353,34 +385,14 @@
 
   <div class="columns">
     <div class="column">
-      <label class="label" for="discord">{{ 'platform.DISCORD' | translate }}</label>
+      <label class="label">{{ 'platform.DISCORD' | translate }}</label>
       <div class="field has-addons">
         <div class="control">
-          <a class="button is-static">
-            https://discord.gg/
-          </a>
-        </div>
-        <div class="control">
-          <input class="input"
-            id="discord"
-            [ngClass]="{'is-danger': discord.invalid}"
-            type="text"
-            [(ngModel)]="settings.discord"
-            name="discord"
-            pattern="^(\w)*$"
-            maxlength="20"
-            #discord="ngModel">
-          <p class="help is-pulled-right">{{settings.discord?.length}}/20</p>
+          <span class="is-static">
+            Moved to discord tab
+          </span>
         </div>
       </div>
-      @if (discord.invalid && discord.errors) {
-        <div>
-          @if (discord.errors.pattern) {
-            <p class="help is-danger"
-            >{{ 'marathon.settings.discord.error.pattern' | translate}}</p>
-          }
-        </div>
-      }
     </div>
   </div>
 
@@ -493,17 +505,6 @@
   <div class="columns">
     <div class="column">
       <div class="field">
-        <label for="discordPrivacy" class="label">{{ 'marathon.settings.discordPrivacy.label' | translate}}</label>
-        <div class="control">
-          <app-nwb-switch [(ngModel)]="settings.discordPrivate" id="discordPrivacy" name="discordPrivacy">
-            <span>{{ 'marathon.settings.discordPrivacy.private' | translate}}</span>
-          </app-nwb-switch>
-        </div>
-      </div>
-      <p class="help">{{ 'marathon.settings.discordPrivacy.help' | translate}}</p>
-    </div>
-    <div class="column">
-      <div class="field">
         <label for="isPrivate" class="label">{{ 'marathon.settings.privacy.label' | translate}}</label>
         <div class="control is-flex">
           <span class="disabledCb">{{ 'marathon.settings.privacy.public' | translate}}</span>
@@ -554,49 +555,9 @@
         </tbody>
       </table>
     </div>
-    <!-- default setup time -->
-    <div class="column">
-      <div class="field">
-        <label for="defaultSetupTime" class="label">{{'marathon.settings.defaultSetupTime.label' | translate}}</label>
-        <input class="input"
-          type="text"
-          [(ngModel)]="settings.defaultSetupTimeHuman"
-          name="defaultSetupTime"
-          id="defaultSetupTime"
-          placeholder="HH:MM:SS"
-          [ngClass]="{'is-danger': defaultSetupTime.invalid}"
-          required
-          pattern="^(?:\d{1,3}):(?:[012345]\d):(?:[012345]\d)$"
-          #defaultSetupTime="ngModel">
-        @if (defaultSetupTime.invalid && defaultSetupTime.errors) {
-          <div>
-            @if (defaultSetupTime.errors.required) {
-              <p class="help is-danger">
-              {{'marathon.settings.defaultSetupTime.error.required' | translate}}</p>
-            }
-            @if (defaultSetupTime.errors.pattern) {
-              <p class="help is-danger">
-              {{'marathon.settings.defaultSetupTime.error.pattern' | translate}}</p>
-            }
-          </div>
-        }
-      </div>
-    </div>
-  </div>
-</fieldset>
-<fieldset [disabled]="disabled">
-  <!-- webhook -->
-  <div class="columns">
+
     <div class="column is-half-desktop">
-      <div class="field">
-        <label for="announceAcceptedSubmissions" class="label">{{ 'marathon.settings.webhook.announceAcceptedSubmissions.title' | translate}}</label>
-        <div class="control is-flex">
-          <span class="disabledCb">{{ 'global.disabled' | translate}}</span>
-          <app-nwb-switch [(ngModel)]="settings.announceAcceptedSubmissions" name="announceAcceptedSubmissions" id="announceAcceptedSubmissions">
-            <span>{{ 'global.enabled' | translate}}</span>
-          </app-nwb-switch>
-        </div>
-      </div>
+      <!-- webhook -->
       <div class="field">
         <label for="webhook" class="label">{{ 'marathon.settings.webhook.label' | translate}}</label>
         <div class="control" [ngClass]="{'is-loading': loadWebhookCheck}">
@@ -620,14 +581,9 @@
             }
           </div>
         }
-        @if (isMissingMarathon) {
-          <div>
-            <p class="help is-danger">{{'marathon.settings.webhook.error.marathonParameter' | translate}}</p>
-          </div>
-        }
         @if (isOengusBotWebhook) {
           <div>
-            <p class="help is-success">{{'marathon.settings.webhook.botNotice' | translate}}</p>
+            <p class="help is-warning">Bot webhooks are no longer supported. Please configure the bot in the Discord tab of the settings.</p>
           </div>
         }
         @if (!isWebhookOnline) {
@@ -637,5 +593,9 @@
         }
       </div>
     </div>
+  </div>
+</fieldset>
+<fieldset [disabled]="disabled">
+  <div class="columns">
   </div>
 </fieldset>

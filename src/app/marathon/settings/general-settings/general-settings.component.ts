@@ -65,7 +65,6 @@ export class GeneralSettingsComponent implements OnInit {
   public loadWebhookCheck = false;
   public isWebhookOnline = true;
   public isOengusBotWebhook = false;
-  public isMissingMarathon = false;
   public checkWebhookDebounced;
 
   constructor() {
@@ -85,18 +84,20 @@ export class GeneralSettingsComponent implements OnInit {
     if (!text) {
       this.isWebhookOnline = true;
       this.isOengusBotWebhook = false;
-      this.isMissingMarathon = false;
       return;
     }
 
     text = text.trim();
 
     if (text.startsWith('oengus-bot')) {
-      this.isWebhookOnline = true;
+      this.isWebhookOnline = false;
       this.isOengusBotWebhook = true;
-      this.isMissingMarathon = !text.includes('marathon=' + this.marathonService.marathon.id);
-      this.isWebhookOnline = !this.isMissingMarathon;
 
+      return;
+    }
+
+    if (!text.startsWith('https://')) {
+      this.isWebhookOnline = false;
       return;
     }
 

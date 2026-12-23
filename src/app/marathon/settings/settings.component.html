@@ -29,9 +29,9 @@
           <li [ngClass]="{'is-active':active==='general'}">
             <a (click)="active = 'general'" (keyup.enter)="active = 'general'" tabindex="0">{{'marathon.settings.tabs.general' | translate}}</a>
           </li>
-          <!--<li [ngClass]="{'is-active':active==='discord'}">
-            <a (click)="active = 'discord'">{{'marathon.settings.tabs.discord' | translate}}</a>
-          </li>-->
+          <li [ngClass]="{'is-active':active==='discord'}">
+            <a (click)="active = 'discord'" (keyup.enter)="active = 'discord'" tabindex="0">{{'marathon.settings.tabs.discord' | translate}}</a>
+          </li>
           <li [ngClass]="{'is-active':active==='submissions'}">
             <a (click)="active = 'submissions'" (keyup.enter)="active = 'submissions'" tabindex="0">{{'marathon.settings.tabs.submissions' | translate}}</a>
           </li>
@@ -56,7 +56,10 @@
       ></app-marathon-general-settings>
     </div>
     <div [hidden]="active !== 'discord'">
-      <app-marathon-discord-settings></app-marathon-discord-settings>
+      <app-marathon-discord-settings
+        [settings]="settings"
+        #discordSettings
+      ></app-marathon-discord-settings>
     </div>
     <!-- submissions -->
     <fieldset [disabled]="marathonService.isArchived() && !marathonService.isAdmin(userService.user)">
