@@ -110,6 +110,18 @@ export interface MarathonWithExtraData extends Marathon {
   translateKey: string;
 }
 
+export interface MarathonDiscordSettings {
+  guildName: string;
+  guildId: string;
+  infoLogChannelId: string;
+  auditLogChannelId: string;
+
+  notifNewSubmission: boolean;
+  notifAcceptedSubmission: boolean;
+  notifEditSubmission: boolean;
+  notifDeleteSubmission: boolean;
+}
+
 export interface MarathonSettingsRawApi<DateType = string> {
   id: string;
   name: string;

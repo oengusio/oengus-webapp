@@ -57,7 +57,7 @@
     </div>
     <div [hidden]="active !== 'discord'">
       <app-marathon-discord-settings
-        [settings]="settings"
+        [(settings)]="settings"
         #discordSettings
       ></app-marathon-discord-settings>
     </div>

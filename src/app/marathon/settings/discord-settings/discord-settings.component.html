@@ -13,12 +13,12 @@
             id="discord"
             [ngClass]="{'is-danger': discord.invalid}"
             type="text"
-            [(ngModel)]="settings.discord"
+            [(ngModel)]="settings().discord"
             name="discord"
             pattern="^(\w)*$"
             maxlength="20"
             #discord="ngModel">
-          <p class="help is-pulled-right">{{settings.discord?.length}}/20</p>
+          <p class="help is-pulled-right">{{settings().discord?.length}}/20</p>
         </div>
       </div>
       @if (discord.invalid && discord.errors) {
@@ -31,10 +31,10 @@
       }
 
       <div class="field">
-        @if (settings.discordGuildId) {
+        @if (settings().discordGuildId) {
           <p>{{ 'marathon.settings.discordRequirement.found.title' | translate }}</p>
-          <p [innerHTML]="'marathon.settings.discordRequirement.found.name' | translate: { guildName: settings.discordGuildName }"></p>
-          <p [innerHTML]="'marathon.settings.discordRequirement.found.id' | translate: { guildId: settings.discordGuildId }"></p>
+          <p [innerHTML]="'marathon.settings.discordRequirement.found.name' | translate: { guildName: settings().discordGuildName }"></p>
+          <p [innerHTML]="'marathon.settings.discordRequirement.found.id' | translate: { guildId: settings().discordGuildId }"></p>
         } @else {
           <p>Please save after entering your discord invite in order to unlock more settings.</p>
         }
@@ -45,7 +45,7 @@
       <div class="field">
         <label for="discordPrivacy" class="label">{{ 'marathon.settings.discordPrivacy.label' | translate}}</label>
         <div class="control">
-          <app-nwb-switch [(ngModel)]="settings.discordPrivate" id="discordPrivacy" name="discordPrivacy">
+          <app-nwb-switch [(ngModel)]="settings().discordPrivate" id="discordPrivacy" name="discordPrivacy">
             <span>{{ 'marathon.settings.discordPrivacy.private' | translate}}</span>
           </app-nwb-switch>
         </div>
@@ -65,7 +65,7 @@
       <div class="control discord-loader" [ngClass]="{'is-loading': discordInfoLoading}"></div>
       <p>channel selctor button. Fields disabled until channels configured</p>
 
-      <button class="button" type="button" [disabled]="!settings.discordGuildId">Select channels</button>
+      <button class="button" type="button" [disabled]="!settings().discordGuildId">Select channels</button>
 
       <ul>
         <li>[blue] Info channel: <em>#my-channel</em></li>
@@ -85,6 +85,14 @@
 
       <div class="field">
         <div class="control">
+          <app-nwb-switch extraClasses="is-info" [(ngModel)]="settings().announceAcceptedSubmissions" name="announceAcceptedSubmissions" id="announceAcceptedSubmissions">
+            <span>{{ 'marathon.settings.webhook.announceAcceptedSubmissions.title' | translate}}</span>
+          </app-nwb-switch>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="control">
           <app-nwb-switch extraClasses="is-warning" id="discNotifEditSub" name="discNotifEditSub">
             <span>Edited Submission/Game/Category</span>
           </app-nwb-switch>
@@ -95,14 +103,6 @@
         <div class="control">
           <app-nwb-switch extraClasses="is-warning" id="discNotifDelSub" name="discNotifDelSub">
             <span>Deleted Submission/Game/Category</span>
-          </app-nwb-switch>
-        </div>
-      </div>
-
-      <div class="field">
-        <div class="control">
-          <app-nwb-switch extraClasses="is-info" [(ngModel)]="settings.announceAcceptedSubmissions" name="announceAcceptedSubmissions" id="announceAcceptedSubmissions">
-            <span>{{ 'marathon.settings.webhook.announceAcceptedSubmissions.title' | translate}}</span>
           </app-nwb-switch>
         </div>
       </div>

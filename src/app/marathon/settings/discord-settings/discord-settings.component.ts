@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, Input, inject } from '@angular/core';
+import { Component, inject, model } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MarathonSettingsWithHelpfulProps } from '../../../../model/marathon';
 import { NwbSwitchComponent } from '../../../components/wizi/switch/switch.component';
@@ -10,7 +10,7 @@ import { MarathonService } from '../../../../services/marathon.service';
   selector: 'app-marathon-discord-settings',
   templateUrl: './discord-settings.component.html',
   styleUrls: ['./discord-settings.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  // changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
     FormsModule,
@@ -19,7 +19,7 @@ import { MarathonService } from '../../../../services/marathon.service';
   ],
 })
 export class DiscordSettingsComponent {
-  @Input() public settings!: MarathonSettingsWithHelpfulProps;
+  public settings = model.required<MarathonSettingsWithHelpfulProps>();
 
   private marathonService = inject(MarathonService);
 
@@ -27,16 +27,21 @@ export class DiscordSettingsComponent {
 
   public async loadDiscordSettings(): Promise<void> {
     // TODO: optimize calls to discord, don't want to fetch data when not needed.
-    if (this.discordInfoLoading || this.settings.discordGuildId || !this.settings.discord) {
+    if (this.discordInfoLoading || this.settings().discordGuildId || !this.settings().discord) {
       return;
     }
 
     this.discordInfoLoading = true;
 
-    this.marathonService.fetchDiscordInfo(this.settings)
+    this.marathonService.fetchDiscordInfo(this.settings())
       .subscribe(({id, name}) => {
-        this.settings.discordGuildId = id;
-        this.settings.discordGuildName = name;
+        // this.settings.discordGuildId = id;
+        // this.settings.discordGuildName = name;
+        this.settings.update((s) => ({
+          ...s,
+          discordGuildId: id,
+          discordGuildName: name,
+        }))
       })
       .add(() => {
         this.discordInfoLoading = false;
