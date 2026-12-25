@@ -1,4 +1,4 @@
-import { Component, computed, inject, model } from '@angular/core';
+import { Component, computed, inject, model, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MarathonSettingsWithHelpfulProps } from '../../../../model/marathon';
 import { NwbSwitchComponent } from '../../../components/wizi/switch/switch.component';
@@ -19,7 +19,7 @@ import { firstValueFrom } from 'rxjs';
     TranslatePipe,
   ],
 })
-export class DiscordSettingsComponent {
+export class DiscordSettingsComponent implements OnInit {
   public settings = model.required<MarathonSettingsWithHelpfulProps>();
 
   public discordSettings = computed(
@@ -38,6 +38,14 @@ export class DiscordSettingsComponent {
   private marathonService = inject(MarathonService);
 
   protected discordInfoLoading = false;
+
+  ngOnInit(): void {
+    this.marathonService.fetchDiscordChannels(this.settings()).subscribe({
+      next: result => {
+        console.log('CHANNELS', result);
+      }
+    });
+  }
 
   public async loadDiscordSettings(): Promise<void> {
     // TODO: optimize calls to discord, don't want to fetch data when not needed.

@@ -163,6 +163,10 @@ export class MarathonService extends BaseService {
     }>(this.url(`${marathon.id}/discord/lookup-invite?invite_code=${marathon.discord}`));
   }
 
+  fetchDiscordChannels(marathon: MarathonSettings | Marathon): Observable<unknown> {
+    return this.http.get(this.v2Url(`${marathon.id}/discord/channels`));
+  }
+
   isAdmin(user: User | SelfUser): boolean {
     if (!user) {
       return false;
