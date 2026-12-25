@@ -47,7 +47,13 @@ export interface MarathonRaw {
   unlimitedGames: boolean;
   unlimitedCategories: boolean;
   emulatorAuthorized: boolean;
+  /**
+   * @Deprecated
+   */
   discordGuildId: string;
+  /**
+   * @Deprecated
+   */
   discordGuildName: string;
   discordRequired: boolean;
   announceAcceptedSubmissions: boolean;
@@ -99,7 +105,13 @@ export class Marathon {
   unlimitedGames = false;
   unlimitedCategories = false;
   emulatorAuthorized = true;
+  /**
+   * @Deprecated
+   */
   discordGuildId = '';
+  /**
+   * @Deprecated
+   */
   discordGuildName = '';
   discordRequired = false;
   announceAcceptedSubmissions = true;
@@ -113,8 +125,9 @@ export interface MarathonWithExtraData extends Marathon {
 export interface MarathonDiscordSettings {
   guildName: string;
   guildId: string;
-  infoLogChannelId: string;
-  auditLogChannelId: string;
+
+  infoLogChannelId: string | null;
+  auditLogChannelId: string | null;
 
   notifNewSubmission: boolean;
   notifAcceptedSubmission: boolean;
@@ -147,8 +160,15 @@ export interface MarathonSettingsRawApi<DateType = string> {
   allowEmulators: boolean;
 
   discordRequired: boolean;
+  /**
+   * @Deprecated
+   */
   discordGuildId: string | null;
+  /**
+   * @Deprecated
+   */
   discordGuildName: string | null;
+  discordSettings: MarathonDiscordSettings | null;
 
   submissionsOpen: boolean;
 
@@ -165,6 +185,9 @@ export interface MarathonSettingsRawApi<DateType = string> {
   scheduleDone: boolean;
 
   webhook: string;
+  /**
+   * @Deprecated
+   */
   announceAcceptedSubmissions: boolean;
 }
 

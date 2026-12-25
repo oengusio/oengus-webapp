@@ -31,10 +31,10 @@
       }
 
       <div class="field">
-        @if (settings().discordGuildId) {
+        @if (discordSettings().guildId) {
           <p>{{ 'marathon.settings.discordRequirement.found.title' | translate }}</p>
-          <p [innerHTML]="'marathon.settings.discordRequirement.found.name' | translate: { guildName: settings().discordGuildName }"></p>
-          <p [innerHTML]="'marathon.settings.discordRequirement.found.id' | translate: { guildId: settings().discordGuildId }"></p>
+          <p [innerHTML]="'marathon.settings.discordRequirement.found.name' | translate: { guildName: discordSettings().guildName }"></p>
+          <p [innerHTML]="'marathon.settings.discordRequirement.found.id' | translate: { guildId: discordSettings().guildId }"></p>
         } @else {
           <p>Please save after entering your discord invite in order to unlock more settings.</p>
         }
@@ -55,7 +55,7 @@
   </div>
 
   <div class="columns">
-    <div class="column">
+    <div class="column is-offset-half-desktop">
       <p>Bot events: what events should the bot notify you about?</p>
     </div>
   </div>
@@ -65,9 +65,9 @@
       <div class="control discord-loader" [ngClass]="{'is-loading': discordInfoLoading}"></div>
       <p>channel selctor button. Fields disabled until channels configured</p>
 
-      <button class="button" type="button" [disabled]="!settings().discordGuildId">Select channels</button>
+      <button class="button" type="button" [disabled]="!discordSettings().guildId">Select channels</button>
 
-      <ul>
+      <ul class="mt-3">
         <li>[blue] Info channel: <em>#my-channel</em></li>
         <li>[orange] Audit-log channel: <em>#my-audit-log</em></li>
       </ul>
@@ -77,7 +77,7 @@
 
       <div class="field">
         <div class="control">
-          <app-nwb-switch extraClasses="is-info" id="discNotifNewSub" name="discNotifNewSub">
+          <app-nwb-switch extraClasses="is-info" [(ngModel)]="discordSettings().notifNewSubmission" id="discNotifNewSub" name="discNotifNewSub">
             <span>New Submission</span>
           </app-nwb-switch>
         </div>
@@ -93,7 +93,7 @@
 
       <div class="field">
         <div class="control">
-          <app-nwb-switch extraClasses="is-warning" id="discNotifEditSub" name="discNotifEditSub">
+          <app-nwb-switch extraClasses="is-warning" [(ngModel)]="discordSettings().notifEditSubmission" id="discNotifEditSub" name="discNotifEditSub">
             <span>Edited Submission/Game/Category</span>
           </app-nwb-switch>
         </div>
@@ -101,7 +101,7 @@
 
       <div class="field">
         <div class="control">
-          <app-nwb-switch extraClasses="is-warning" id="discNotifDelSub" name="discNotifDelSub">
+          <app-nwb-switch extraClasses="is-warning" [(ngModel)]="discordSettings().notifDeleteSubmission" id="discNotifDelSub" name="discNotifDelSub">
             <span>Deleted Submission/Game/Category</span>
           </app-nwb-switch>
         </div>

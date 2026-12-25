@@ -112,6 +112,10 @@ export class SettingsComponent implements OnInit {
     try {
       await this.discordComp()?.loadDiscordSettings();
 
+      if (!this.settings.discord && this.settings.discordSettings?.guildId) {
+        this.settings.discordSettings = null;
+      }
+
       const updatedSettings = await firstValueFrom(this.marathonService.updateSettings(this.settings));
       await firstValueFrom(this.marathonService.updateQuestions(this.marathonId, this.questions));
 
@@ -122,6 +126,10 @@ export class SettingsComponent implements OnInit {
       // @ts-expect-error meh.
       this.marathonService.marathon = {
         ...this.marathonService.marathon,
+        ...updatedSettings,
+      };
+      this.settings = {
+        ...this.settings,
         ...updatedSettings,
       };
 
