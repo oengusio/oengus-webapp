@@ -42,8 +42,8 @@ export class DiscordSettingsComponent implements OnInit {
   ngOnInit(): void {
     this.marathonService.fetchDiscordChannels(this.settings()).subscribe({
       next: result => {
-        console.log('CHANNELS', result);
-      }
+        console.log('CHANNELS', JSON.stringify(result));
+      },
     });
   }
 
@@ -55,7 +55,7 @@ export class DiscordSettingsComponent implements OnInit {
 
     this.discordInfoLoading = true;
 
-    const {id, name} = await firstValueFrom(this.marathonService.fetchDiscordInfo(this.settings()));
+    const { id, name } = await firstValueFrom(this.marathonService.fetchDiscordInfo(this.settings()));
 
     // this.settings.discordGuildId = id;
     // this.settings.discordGuildName = name;

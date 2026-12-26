@@ -177,8 +177,8 @@ export class MarathonService extends BaseService {
   }
 
   hasDstChange(): boolean {
-    const startDate = this.temporalService.parseDate(this.marathon.startDate as unknown as string);
-    const endDate = this.temporalService.parseDate(this.marathon.endDate as unknown as string);
+    const startDate = this.temporalService.parseDate(this.marathon.startDate);
+    const endDate = this.temporalService.parseDate(this.marathon.endDate);
 
     return startDate.offset !== endDate.offset;
   }
